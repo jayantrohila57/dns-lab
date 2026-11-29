@@ -21,6 +21,26 @@ Set `VITE_APP_ORIGIN` in `apps/web/.env` (see `.env.example`) for production `ca
 | `pnpm lint`       | `biome check .` (lint + format check)         |
 | `pnpm format`     | `biome check --write .` (format + safe fixes) |
 
+## Layering (SOLID)
+
+Keep responsibilities narrow and depend on abstractions, not concrete UI frameworks, in domain code.
+
+| Layer | Path | Responsibility |
+| ----- | ---- | ---------------- |
+| **Domain / pure logic** | `src/lib/overview/*`, `src/lib/api/schemas.ts` | Aggregations, classification, health math, routing helpers — no React, no `fetch` in overview helpers |
+| **I/O** | `src/lib/api/client.ts`, `queries.ts`, `probes.ts` | HTTP, TanStack Query option factories, probe execution |
+| **Composition hooks** | `src/hooks/*` | Wire queries to domain; expose view-model shapes to pages — no presentation markup |
+| **Pages & feature UI** | `src/pages/*` | Route-level layout, loading/error states, inject actions into reusable column/chart config |
+| **Reusable blocks** | `src/components/dashboardcn/*` | Dashboardcn blocks and table primitives; extended via props, not forked for one screen |
+
+Conventions:
+
+- **SRP** — If a function is useful without React, it belongs under `lib/`, not in a hook or page file.
+- **DIP** — Tables and menus take small action interfaces (e.g. `ManagedZoneTableActions`); pages supply `navigate`, toasts, etc.
+- **OCP** — Extend overview via new `lib/overview` helpers or column factories; avoid editing generic `data-table.tsx` for one page.
+- **ISP** — Props and action types stay minimal (only what the consumer needs).
+- **Liskov** — Shared UI components honor their documented props; embedded blocks must work with `embedded` the same as standalone cards.
+
 ## Tooling
 
 - **TanStack Router** — file routes in `src/routes/`; nav in `src/lib/navigation.ts`; page copy in `src/lib/route-meta.ts`; UI modules under `src/pages/`. `routeTree.gen.ts` from `tsr generate` (runs before `pnpm build`).

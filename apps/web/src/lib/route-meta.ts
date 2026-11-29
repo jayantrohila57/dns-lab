@@ -16,7 +16,7 @@ declare module '@tanstack/react-router' {
 export const pageMeta = {
   overview: {
     title: 'Overview',
-    description: 'High-level status and shortcuts for your DNS lab environment.',
+    description: 'Monitor and manage your DNS infrastructure.',
   },
   zones: {
     title: 'DNS Zones',

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-29
+
+### Added
+
+- Overview dashboard wired to API health, CoreDNS probes, zone list, and per-zone record fetches
+- Dashboardcn metric blocks (tick KPI, ring KPI, stage bars, bar list, embedded data table) on a 12-column layout
+- Web API layer (`lib/api/`) with Zod schemas, probe helpers, TanStack Query options, and overview domain logic in `lib/overview/`
+- Managed zones table with icon column headers, zone links, type badges, and row actions
+- Vite dev proxy for the zone API; Vitest coverage for overview aggregations and routing helpers
+
+### Changed
+
+- `apps/web/README.md` documents SOLID layering conventions for pages, hooks, and domain code
+
 ## [0.5.0] - 2026-11-29
 
 ### Added

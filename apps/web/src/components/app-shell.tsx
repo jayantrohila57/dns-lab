@@ -70,7 +70,7 @@ export function AppShell({ children }: AppShellProps) {
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm">
+        <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur-sm md:rounded-t-xl">
           <SidebarTrigger />
           <Separator className="mr-2 h-4" orientation="vertical" />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -81,7 +81,9 @@ export function AppShell({ children }: AppShellProps) {
             <ModeToggle />
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">{children}</div>
+        <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-x-hidden p-3 md:gap-5 md:p-5">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )

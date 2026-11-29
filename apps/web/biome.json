@@ -35,6 +35,19 @@
       "assist": { "enabled": false }
     },
     {
+      "includes": ["src/components/dashboardcn/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "recommended": false
+          },
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/components/ui/**", "src/lib/composer-*.ts"],
       "linter": {
         "rules": {

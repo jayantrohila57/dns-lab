@@ -1,0 +1,70 @@
+import { useNavigate } from '@tanstack/react-router'
+import { Table2 } from 'lucide-react'
+import { useMemo } from 'react'
+import { toastManager } from '@/components/ui/toast'
+import { DataTableCard } from '@/components/dashboardcn/blocks/data-table-card'
+import { OverviewBlockState } from '@/components/overview-block-state'
+import { OverviewMetricCard } from '@/components/overview-metric-card'
+import type { ZoneSummary } from '@/lib/api/schemas'
+import {
+  createManagedZonesColumns,
+  type ManagedZoneTableActions,
+} from '@/lib/overview/managed-zones-columns'
+
+const CARD = {
+  description: 'Authoritative zones with serials, record counts, and quick actions.',
+  title: 'Managed Zones',
+} as const
+
+type OverviewManagedZonesTableProps = {
+  zones: ZoneSummary[] | undefined
+  loading: boolean
+  error: boolean
+}
+
+export function OverviewManagedZonesTable({ zones, loading, error }: OverviewManagedZonesTableProps) {
+  const navigate = useNavigate()
+
+  const actions = useMemo<ManagedZoneTableActions>(
+    () => ({
+      copyZoneName: (name) => {
+        void navigator.clipboard.writeText(name)
+        toastManager.add({ title: 'Zone name copied', type: 'success' })
+      },
+      viewZone: (zoneParam) => {
+        navigate({ params: { zone: zoneParam }, to: '/zones/$zone' })
+      },
+      viewZoneRecords: (zoneParam) => {
+        navigate({ params: { zone: zoneParam }, to: '/zones/$zone/records' })
+      },
+    }),
+    [navigate],
+  )
+
+  const columns = useMemo(() => createManagedZonesColumns(actions), [actions])
+
+  if (error) {
+    return (
+      <OverviewBlockState description={CARD.description} icon={Table2} title={CARD.title}>
+        Could not load zones from the API.
+      </OverviewBlockState>
+    )
+  }
+
+  return (
+    <OverviewMetricCard description={CARD.description} icon={Table2} title={CARD.title}>
+      <DataTableCard
+        columns={columns}
+        data={zones ?? []}
+        density="compact"
+        embedded
+        emptyMessage="No managed zones yet."
+        loading={loading}
+        pageSize={10}
+        showPagination={zones ? zones.length > 10 : false}
+        showViewOptions={false}
+        title=""
+      />
+    </OverviewMetricCard>
+  )
+}
