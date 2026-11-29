@@ -10,5 +10,9 @@ services:
 
     volumes:
       - ../coredns/Corefile:/Corefile:ro
+      - ../coredns/zones:/zones:ro
 
     restart: ${COREDNS_RESTART_POLICY}
+    networks:
+      default:
+        ipv4_address: ${COREDNS_NETWORK_IP}

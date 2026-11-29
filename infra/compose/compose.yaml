@@ -1,5 +1,7 @@
 name: ${DNS_PROJECT_NAME:-dns-lab}
 
 include:
-  - path: services/coredns.yaml
+  - path:
+      - networks/dns.yaml
+      - services/coredns.yaml
     project_directory: .

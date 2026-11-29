@@ -2,8 +2,25 @@ infra.test:53 {
     errors
     log
 
-    hosts {
-        127.0.0.1 app.infra.test
-        ttl 60
+    file /zones/infra.test.zone {
+        reload 5s
     }
+}
+
+0.0.127.in-addr.arpa:53 {
+    errors
+    log
+
+    file /zones/127.0.0.zone {
+        reload 5s
+    }
+}
+
+.:53 {
+    errors
+    log
+
+    cache 300
+
+    forward . 1.1.1.1 8.8.8.8
 }

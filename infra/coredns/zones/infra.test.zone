@@ -1,0 +1,22 @@
+$ORIGIN infra.test.
+$TTL 60
+
+@ IN SOA ns1.infra.test. admin.infra.test. (
+    5       ; Serial
+    3600    ; Refresh
+    600     ; Retry
+    86400   ; Expire
+    60      ; Negative TTL
+)
+
+@       IN NS    ns1.infra.test.
+ns1     IN A     127.0.0.1
+
+@       IN A     127.0.0.1
+app     IN A     127.0.0.1
+api     IN A     127.0.0.1
+app     IN AAAA  ::1
+www     IN CNAME app.infra.test.
+@       IN TXT "environment=development"
+@       IN TXT "project=infra-lab"
+*       IN A     127.0.0.1

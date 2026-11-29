@@ -1,0 +1,9 @@
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: ${DNS_BRIDGE_NAME}
+    ipam:
+      config:
+        - subnet: ${DNS_NETWORK_SUBNET}
+          gateway: ${DNS_NETWORK_GATEWAY}

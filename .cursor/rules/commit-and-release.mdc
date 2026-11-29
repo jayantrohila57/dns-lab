@@ -1,25 +1,29 @@
 ---
-description: Commit vs release — CHANGELOG, VERSION, and annotated tags
+description: Commit is the end task — prep first, then commit, tag, verify
 alwaysApply: true
 ---
 
-# Commit and release (dns-lab)
+# Commit workflow (dns-lab)
 
-## User says **commit**
+When the user says **commit** / **commit the code**, the **agent** runs the full sequence. **`git commit` is the end task** — never run it until prepare steps 1–8 are finished.
 
-- Validate changed infra/scripts (e.g. `docker compose config`).
-- Update `CHANGELOG.md` → **Unreleased** only.
-- Update `README.md` if operators need to know.
-- **Do not** change `VERSION` or run `git tag`.
+## Prepare (no `git commit` yet)
 
-## User says **release**
+1. Review diff
+2. Validate changed configs/scripts
+3. SemVer bump + reason
+4. README if operators/layout changed
+5. CHANGELOG — release section from **Unreleased**
+6. Bump VERSION
+7. Cross-check VERSION, changelog, planned `vX.Y.Z`
+8. Stage (no `.env` / secrets)
 
-- Run full **Release Workflow** in `AGENTS.md`.
-- Bump `VERSION`, finalize `CHANGELOG`, tag **`vX.Y.Z`** (annotated) matching `VERSION`.
-- Agent creates the tag only on this explicit request—not on every commit.
-- No push without user approval.
+## Finalize (after prepare only)
 
-## Tags
+9. `git commit` — **Release vX.Y.Z** format (this is the end of code/docs work)
+10. `git tag -a vX.Y.Z` on that commit
+11. Re-verify tag ↔ VERSION ↔ CHANGELOG
 
-- Format: `v` + SemVer from `VERSION` (e.g. `v0.1.0`).
-- Annotated tags only; lightweight tags are not used for releases.
+## Push
+
+Only after explicit user approval — never before finalize steps 9–11.

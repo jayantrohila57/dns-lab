@@ -4,14 +4,15 @@ Self-hosted DNS infrastructure laboratory built around [CoreDNS](https://coredns
 
 ## Status
 
-Early scaffolding. A modular CoreDNS Compose stack is under `infra/compose/`; scripts and runbooks will land incrementally.
+Modular CoreDNS stack on Docker Compose: file-backed `infra.test` and reverse zones, optional upstream forwarder, and a named bridge network. Scripts and runbooks will land incrementally.
 
 ## Repository layout
 
 | Path | Purpose |
 |------|---------|
-| `infra/coredns/` | CoreDNS Corefile and zone data |
-| `infra/compose/` | Docker Compose project and service fragments |
+| `infra/coredns/` | CoreDNS Corefile |
+| `infra/coredns/zones/` | Authoritative zone files (`file` plugin) |
+| `infra/compose/` | Docker Compose project, networks, and service fragments |
 | `infra/data/` | Local runtime state (gitignored except `.gitkeep`) |
 | `infra/backup/` | Backup artifacts (gitignored except `.gitkeep`) |
 | `scripts/` | Deployment and maintenance scripts |
@@ -26,7 +27,9 @@ Early scaffolding. A modular CoreDNS Compose stack is under `infra/compose/`; sc
 
 ## Configuration
 
-Copy `.env.example` to `.env` when it is added and adjust values for your environment. Runtime `.env` files, secrets, and backups are not tracked in git.
+Copy `infra/compose/.env.example` to `infra/compose/.env` and adjust values (bind address, port, bridge name, subnet, CoreDNS IP). Runtime `.env` files, secrets, and backups are not tracked in git.
+
+From `infra/compose/`, bring the stack up with `docker compose up -d` and query via `dig @127.0.0.1 -p 1053 app.infra.test`.
 
 ## Development
 

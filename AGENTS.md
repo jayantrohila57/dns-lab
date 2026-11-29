@@ -30,44 +30,38 @@ Maintain `VERSION`, `CHANGELOG.md` and annotated Git tags consistently.
 
 Choose the version bump based on the actual diff.
 
-## Release Workflow
+## Who maintains version metadata
 
-When explicitly requested to release:
-
-1. Review staged and unstaged changes.
-2. Validate the implementation.
-3. Update `CHANGELOG.md` and `README.md` where applicable.
-4. Bump `VERSION`.
-5. Stage intentional files.
-6. Commit and create an annotated Git tag.
-7. Verify version consistency.
-
-During ordinary development, record changes under `Unreleased` without bumping the version.
+The **agent** owns SemVer, `VERSION`, `CHANGELOG.md`, `README.md` updates, the Git commit, and the annotated version tag whenever the user asks to **commit**, **commit the code**, or equivalent. The user should not need to bump versions or edit the changelog by hand for routine work.
 
 ## Commit Workflow
 
-Use this checklist when the user asks to **commit**. Do **not** bump `VERSION` or create a Git tag.
+When the user asks to **commit** (or similar), **`git commit` is the end task** — not the start. Finish every preparation step first; only then stage and commit. Tagging completes the request immediately after that commit.
 
-1. Review staged and unstaged changes.
-2. Validate configurations and scripts that changed.
-3. Update `CHANGELOG.md` under **Unreleased** with concrete bullets.
-4. Update `README.md` when the change affects operators or layout.
-5. Stage intentional files only (never `.env`, secrets, or backups).
-6. Commit with a descriptive, imperative subject within 72 characters.
+### Prepare (no `git commit` during this phase)
 
-## Release and Tags
+1. **Review** staged and unstaged changes.
+2. **Validate** configurations and scripts that changed (for example `docker compose config`).
+3. **SemVer** — choose MAJOR, MINOR, or PATCH from the actual diff and note the reason for the commit message.
+4. **README** — update `README.md` when operators, layout, configuration, or usage change.
+5. **CHANGELOG** — ensure **Unreleased** describes the change with concrete bullets; add a dated `## [X.Y.Z] - YYYY-MM-DD` section, move the released bullets out of **Unreleased**, and leave **Unreleased** empty or minimal.
+6. **VERSION** — set `VERSION` to `X.Y.Z` matching the new changelog section.
+7. **Consistency** — confirm `VERSION`, the new changelog heading, and tag name `vX.Y.Z` all match.
+8. **Stage** intentional files only (never `.env`, secrets, or backups).
 
-**Who creates version tags:** the agent, only when the user explicitly asks to **release** (or tags a version). Ordinary **commit** requests never include a tag or `VERSION` bump.
+### Finalize (only after prepare steps 1–8 are complete)
 
-When releasing:
+9. **Commit** — last step of repository work; use the **Release** commit format below (subject includes the version).
+10. **Tag** — create an **annotated** Git tag `vX.Y.Z` on that commit.
+11. **Verify** tag, `VERSION`, and `CHANGELOG` again.
 
-1. Follow **Release Workflow** above (validate, docs, bump `VERSION`, move **Unreleased** entries into a new `## [X.Y.Z] — date` section in `CHANGELOG.md`).
-2. Commit using the **Release** commit format below.
-3. Create an **annotated** tag `vX.Y.Z` pointing at that commit, where `X.Y.Z` matches `VERSION`.
-4. Verify tag name, `VERSION`, and `CHANGELOG` agree before any push.
-5. Push commits and tags only after explicit user approval.
+**Push** commits and tags to `origin` only after explicit user approval. Never rewrite history or force-push without explicit approval.
 
-Never create, move, or delete tags without an explicit release request and approval.
+Between user commit requests, you may record work-in-progress bullets under **Unreleased** only; those bullets must be finalized in steps 5–6 on the next commit request.
+
+## Release
+
+**Release** means the same sequence as **Commit Workflow** above. There is no separate shortcut path.
 
 ## Commit Format
 
@@ -79,8 +73,6 @@ Never create, move, or delete tags without an explicit release request and appro
     - <Concrete change>
     - <Validation or documentation>
 
-For ordinary commits, use descriptive, imperative subjects within 72 characters.
-
 ## GitHub
 
 - Account: `jayantrohila57`
@@ -88,4 +80,4 @@ For ordinary commits, use descriptive, imperative subjects within 72 characters.
 - Default branch: `main`
 - Origin: `https://github.com/jayantrohila57/dns-lab.git`
 
-Never commit, tag, push, rewrite history or perform destructive operations without explicit approval.
+Never push, rewrite history, or perform destructive Git operations without explicit approval.

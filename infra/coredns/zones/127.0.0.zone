@@ -1,0 +1,13 @@
+$ORIGIN 0.0.127.in-addr.arpa.
+$TTL 60
+
+@ IN SOA ns1.infra.test. admin.infra.test. (
+    1
+    3600
+    600
+    86400
+    60
+)
+
+@   IN NS  ns1.infra.test.
+1   IN PTR app.infra.test.
