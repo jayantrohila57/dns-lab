@@ -42,20 +42,22 @@ sudo ./scripts/dns/install.sh
 sudo ./scripts/dns/status.sh
 ```
 
-To remove registration and systemd units (safe to run more than once):
+To remove registration and systemd units (requires a prior install; reads `/etc/dns-lab/environment`):
 
 ```bash
 sudo ./scripts/dns/uninstall.sh
 ```
 
-Manual registration (uses `DNS_BRIDGE_NAME`, `COREDNS_NETWORK_IP`, and `DNS_ROUTING_DOMAIN` from `infra/compose/.env`):
+Manual registration (values must match `infra/compose/.env`; do not `source` the file—pass literals or read keys with `grep`/`cut`):
 
 ```bash
-set -a && source infra/compose/.env && set +a
-sudo ./scripts/dns/register.sh "$DNS_BRIDGE_NAME" "$COREDNS_NETWORK_IP" "$DNS_ROUTING_DOMAIN"
+sudo ./scripts/dns/register.sh \
+  "$(grep '^DNS_BRIDGE_NAME=' infra/compose/.env | cut -d= -f2-)" \
+  "$(grep '^COREDNS_NETWORK_IP=' infra/compose/.env | cut -d= -f2-)" \
+  "$(grep '^DNS_ROUTING_DOMAIN=' infra/compose/.env | cut -d= -f2-)"
 ```
 
-The `dns-lab-register.timer` unit re-runs registration every **30 minutes** (`OnCalendar=*:0/30:00`).
+The `dns-lab-register.timer` unit re-runs registration every **30 seconds** (`OnCalendar=*-*-* *:*:00/30`).
 
 ## Development
 

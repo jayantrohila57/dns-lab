@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-29
+
+### Fixed
+
+- Restore 30-second registration timer (`OnCalendar=*-*-* *:*:00/30`) and align README
+- Install failure rollback restores prior libexec, env, and systemd files when upgrading
+- Parse compose `.env` as assignments only (no shell `source`); uninstall reads `/etc/dns-lab/environment`
+- Uninstall surfaces real errors instead of masking unregister/systemd failures
+
 ## [0.2.1] - 2026-11-29
 
 ### Fixed
@@ -51,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded `.gitignore` for runtime data, backups, logs, and editor artifacts
 - `AGENTS.md` defines full prepare-then-commit workflow (version, changelog, tag before `git commit` is final step)
 
+[0.2.2]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.2
 [0.2.1]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.1.0

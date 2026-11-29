@@ -7,6 +7,14 @@ INSTALL_DIR="/usr/local/libexec/dns-lab"
 SYSTEMD_DIR="/etc/systemd/system"
 CONFIG_DIR="/etc/dns-lab"
 SYSTEMD_SRC="$ROOT_DIR/infra/systemd"
+BACKUP_DIR=""
+
+PREVIOUS_INSTALLED=false
+TIMER_WAS_ENABLED=false
+STEP_SCRIPTS=false
+STEP_ENV=false
+STEP_UNITS=false
+STEP_TIMER=false
 
 # shellcheck source=scripts/lib/compose-env.sh
 source "$ROOT_DIR/scripts/lib/compose-env.sh"
@@ -23,23 +31,73 @@ render_template() {
         "$src" >"$dst"
 }
 
+backup_existing() {
+    local path=$1 name=$2
+    if sudo test -e "$path"; then
+        PREVIOUS_INSTALLED=true
+        sudo cp -a "$path" "$BACKUP_DIR/$name"
+    fi
+}
+
+restore_previous_installation() {
+    echo "Restoring previous installation..." >&2
+
+    local name
+    for name in dns-lab-register.service dns-lab-register.timer environment register.sh unregister.sh; do
+        if [[ -f "$BACKUP_DIR/$name" ]]; then
+            case "$name" in
+                dns-lab-register.service | dns-lab-register.timer)
+                    sudo install -o root -g root -m 644 "$BACKUP_DIR/$name" "$SYSTEMD_DIR/$name"
+                    ;;
+                environment)
+                    sudo install -D -o root -g root -m 644 "$BACKUP_DIR/$name" "$CONFIG_DIR/$name"
+                    ;;
+                register.sh | unregister.sh)
+                    sudo install -D -o root -g root -m 755 "$BACKUP_DIR/$name" "$INSTALL_DIR/$name"
+                    ;;
+            esac
+        fi
+    done
+
+    sudo systemctl daemon-reload
+    if [[ "$TIMER_WAS_ENABLED" == true ]]; then
+        sudo systemctl enable --now dns-lab-register.timer
+    fi
+}
+
+remove_partial_installation() {
+    echo "Removing partial installation..." >&2
+
+    if [[ "$STEP_TIMER" == true ]]; then
+        sudo systemctl disable --now dns-lab-register.timer
+    fi
+    if [[ "$STEP_UNITS" == true ]]; then
+        sudo rm -f \
+            "$SYSTEMD_DIR/dns-lab-register.service" \
+            "$SYSTEMD_DIR/dns-lab-register.timer"
+    fi
+    if [[ "$STEP_SCRIPTS" == true ]]; then
+        sudo rm -f "$INSTALL_DIR/register.sh" "$INSTALL_DIR/unregister.sh"
+        sudo rmdir "$INSTALL_DIR" 2>/dev/null || true
+    fi
+    if [[ "$STEP_ENV" == true ]]; then
+        sudo rm -f "$CONFIG_DIR/environment"
+        sudo rmdir "$CONFIG_DIR" 2>/dev/null || true
+    fi
+    sudo systemctl daemon-reload
+}
+
 rollback() {
     local exit_code=$?
     [[ "$exit_code" -eq 0 ]] && return 0
 
     echo "Install failed; rolling back..." >&2
 
-    sudo systemctl disable --now dns-lab-register.timer 2>/dev/null || true
-    sudo systemctl stop dns-lab-register.service 2>/dev/null || true
-    sudo rm -f \
-        "$SYSTEMD_DIR/dns-lab-register.service" \
-        "$SYSTEMD_DIR/dns-lab-register.timer"
-    sudo rm -f \
-        "$INSTALL_DIR/register.sh" \
-        "$INSTALL_DIR/unregister.sh"
-    sudo rm -f "$CONFIG_DIR/environment"
-    sudo rmdir "$CONFIG_DIR" 2>/dev/null || true
-    sudo systemctl daemon-reload 2>/dev/null || true
+    if [[ "$PREVIOUS_INSTALLED" == true ]]; then
+        restore_previous_installation
+    else
+        remove_partial_installation
+    fi
 
     exit "$exit_code"
 }
@@ -47,8 +105,21 @@ rollback() {
 trap rollback ERR
 
 TMP_DIR="$(mktemp -d)"
+BACKUP_DIR="$TMP_DIR/backup"
+mkdir -p "$BACKUP_DIR"
 cleanup_tmp() { rm -rf "$TMP_DIR"; }
 trap cleanup_tmp EXIT
+
+if systemctl is-enabled dns-lab-register.timer &>/dev/null; then
+    TIMER_WAS_ENABLED=true
+fi
+
+echo "Backing up any existing installation..."
+backup_existing "$SYSTEMD_DIR/dns-lab-register.service" dns-lab-register.service
+backup_existing "$SYSTEMD_DIR/dns-lab-register.timer" dns-lab-register.timer
+backup_existing "$CONFIG_DIR/environment" environment
+backup_existing "$INSTALL_DIR/register.sh" register.sh
+backup_existing "$INSTALL_DIR/unregister.sh" unregister.sh
 
 echo "Installing DNS Lab scripts..."
 
@@ -57,6 +128,7 @@ for script in register unregister; do
         "$ROOT_DIR/scripts/dns/$script.sh" \
         "$INSTALL_DIR/$script.sh"
 done
+STEP_SCRIPTS=true
 
 echo "Writing host environment from infra/compose/.env..."
 sudo install -d -o root -g root -m 755 "$CONFIG_DIR"
@@ -67,6 +139,7 @@ COREDNS_NETWORK_IP=${COREDNS_NETWORK_IP}
 DNS_ROUTING_DOMAIN=${DNS_ROUTING_DOMAIN}
 EOF
 sudo chmod 644 "$CONFIG_DIR/environment"
+STEP_ENV=true
 
 echo "Validating systemd units..."
 
@@ -85,9 +158,11 @@ sudo install -o root -g root -m 644 \
 sudo install -o root -g root -m 644 \
     "$TMP_DIR/dns-lab-register.timer" \
     "$SYSTEMD_DIR/dns-lab-register.timer"
+STEP_UNITS=true
 
 sudo systemctl daemon-reload
 sudo systemctl enable --now dns-lab-register.timer
+STEP_TIMER=true
 sudo systemctl start dns-lab-register.service
 
 trap - ERR
