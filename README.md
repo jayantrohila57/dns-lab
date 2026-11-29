@@ -16,6 +16,7 @@ Modular CoreDNS stack on Docker Compose with optional host split-DNS integration
 | `infra/data/` | Local runtime state (gitignored except `.gitkeep`) |
 | `infra/backup/` | Backup artifacts (gitignored except `.gitkeep`) |
 | `scripts/dns/` | Install, register, status, and uninstall helpers |
+| `scripts/tests/` | DNS, health, and forwarding validation (`dns.sh`) |
 | `scripts/lib/` | Shared shell utilities (as they are added) |
 | `infra/systemd/` | Unit and timer templates for resolver registration |
 | `docs/` | Design notes and runbooks |
@@ -42,7 +43,7 @@ sudo ./scripts/dns/install.sh
 sudo ./scripts/dns/status.sh
 ```
 
-CoreDNS exposes HTTP **liveness** (`/health` on port `8080`) and **readiness** (`/ready` on port `8181`) on the compose bind address. `status.sh` also probes `app.infra.test` via `dig` on the DNS port.
+CoreDNS exposes HTTP **liveness** (`/health` on port `8080`) and **readiness** (`/ready` on port `8181`) on the compose bind address. `status.sh` reports **HEALTHY** or **UNHEALTHY** after checks; run `./scripts/tests/dns.sh` for record, transport, forwarding, and resolver tests.
 
 To remove registration and systemd units (reads `/etc/dns-lab/environment` when present; exits cleanly if already removed):
 
