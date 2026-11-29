@@ -19,6 +19,8 @@ type PageLayoutProps = {
   dense?: boolean
   /** Show infrastructure health in the sub-header on every page. */
   showHealth?: boolean
+  /** Optional row above the page title (e.g. section breadcrumb). */
+  headerLeading?: ReactNode
 }
 
 export function PageLayout({
@@ -30,6 +32,7 @@ export function PageLayout({
   className,
   dense = true,
   showHealth = true,
+  headerLeading,
 }: PageLayoutProps) {
   const { health, healthLoading } = useInfrastructureHealth()
   const hasSubHeaderMeta = showHealth || Boolean(details || actions)
@@ -43,6 +46,9 @@ export function PageLayout({
       )}
     >
       <div className={cn('flex min-w-0 flex-col', dense ? 'gap-1' : 'gap-2')}>
+        {headerLeading ? (
+          <div className="text-muted-foreground px-0.5 text-xs">{headerLeading}</div>
+        ) : null}
         <h2 className={cn('font-semibold tracking-tight', dense ? 'text-2xl' : 'text-3xl')}>
           {title}
         </h2>

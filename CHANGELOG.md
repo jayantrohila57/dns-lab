@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-29
+
+### Added
+
+- Zone detail page at `/zones/$zone`: tabbed sections (Summary, SOA, Record types, Nameservers, Preview) with collapsible icon headers and table-based layout
+- `useZoneDetailPage` composition hook; zone domain helpers (`zone-detail`, `soa-parse`, `zone-fqdn`, `page-title`) with Vitest coverage
+- Zone detail table primitives (`zone-detail-columns`, `zone-detail-cell`) with overflow truncation and consistent row height on preview rows
+- `zoneDetailCardDescriptions` copy for zone detail stat and section cards
+
+### Changed
+
+- App shell: show breadcrumb trail (including current page) in the header when depth ≥ 2; omit duplicate shell `h1` when breadcrumbs are visible
+- Breadcrumbs use `BreadcrumbPage` on the active crumb, FQDN labels via `zoneFqdnFromRouteParam`, and `text-sm` sizing
+- Document titles and shell meta use `zoneScopedPageTitle` (`Zone - {fqdn}`) for zone routes
+- Default UI font: Geist Variable sans (replacing global Inter/mono on `html`); Geist Mono retained for code and monospace tokens
+- `PageLayout` optional `headerLeading` slot for section context above the page title
+
+### Fixed
+
+- Zone detail loads handle 404, generic errors, and malformed SOA with dedicated empty and retry states
+
 ## [0.7.0] - 2026-11-29
 
 ### Added

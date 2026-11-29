@@ -25,13 +25,13 @@ Set `VITE_APP_ORIGIN` in `apps/web/.env` (see `.env.example`) for production `ca
 
 Keep responsibilities narrow and depend on abstractions, not concrete UI frameworks, in domain code.
 
-| Layer                   | Path                                               | Responsibility                                                                                        |
-| ----------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Layer                   | Path                                                              | Responsibility                                                                                                       |
+| ----------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | **Domain / pure logic** | `src/lib/overview/*`, `src/lib/zones/*`, `src/lib/api/schemas.ts` | Aggregations, zone list stats/filters/columns, health math, routing helpers — no React, no `fetch` in domain helpers |
-| **I/O**                 | `src/lib/api/client.ts`, `queries.ts`, `probes.ts` | HTTP, TanStack Query option factories, probe execution                                                |
-| **Composition hooks**   | `src/hooks/*`                                      | Wire queries to domain; expose view-model shapes to pages — no presentation markup                    |
-| **Pages & feature UI**  | `src/pages/*`                                      | Route-level layout, loading/error states, inject actions into reusable column/chart config            |
-| **Reusable blocks**     | `src/components/dashboardcn/*`                     | Dashboardcn blocks and table primitives; extended via props, not forked for one screen                |
+| **I/O**                 | `src/lib/api/client.ts`, `queries.ts`, `probes.ts`                | HTTP, TanStack Query option factories, probe execution                                                               |
+| **Composition hooks**   | `src/hooks/*`                                                     | Wire queries to domain; expose view-model shapes to pages — no presentation markup                                   |
+| **Pages & feature UI**  | `src/pages/*`                                                     | Route-level layout, loading/error states, inject actions into reusable column/chart config                           |
+| **Reusable blocks**     | `src/components/dashboardcn/*`                                    | Dashboardcn blocks and table primitives; extended via props, not forked for one screen                               |
 
 Conventions:
 

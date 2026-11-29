@@ -1,5 +1,6 @@
 import { useMatches, useParams } from '@tanstack/react-router'
 import type { AppRouteMeta } from '@/lib/route-meta'
+import { zoneScopedPageTitle } from '@/lib/zones/page-title'
 
 export type PageMetaResult = {
   title: string
@@ -18,9 +19,8 @@ export function usePageMeta(): PageMetaResult {
   }
 
   if (meta.breadcrumbParam === 'zone' && params.zone) {
-    const zoneLabel = decodeURIComponent(params.zone)
     return {
-      title: zoneLabel,
+      title: zoneScopedPageTitle(meta.title, params.zone),
       description: meta.description,
     }
   }

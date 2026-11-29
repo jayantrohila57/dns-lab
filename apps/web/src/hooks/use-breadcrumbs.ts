@@ -1,8 +1,10 @@
 import { useMatches, useParams } from '@tanstack/react-router'
 import type { AppRouteMeta } from '@/lib/route-meta'
+import { zoneFqdnFromRouteParam } from '@/lib/zones/zone-fqdn'
 
 export type BreadcrumbItem = {
   label: string
+  /** Omitted on the current (last) crumb. */
   to?: string
 }
 
@@ -19,26 +21,22 @@ export function useBreadcrumbs(): BreadcrumbItem[] {
 
     let label = meta.breadcrumb ?? meta.title
     if (meta.breadcrumbParam === 'zone' && params.zone) {
-      label = decodeURIComponent(params.zone)
+      label = zoneFqdnFromRouteParam(params.zone)
     }
 
-    const isLast = match === matches[matches.length - 1]
-    crumbs.push({
-      label,
-      to: isLast ? undefined : match.pathname,
-    })
+    crumbs.push({ label, to: match.pathname })
   }
 
   const deduped = crumbs.filter(
     (crumb, index) => index === 0 || crumb.label !== crumbs[index - 1]?.label,
   )
 
-  // The header title is the current page; breadcrumbs are ancestors only.
   if (deduped.length < 2) {
     return []
   }
 
-  return deduped
-    .slice(0, -1)
-    .filter((crumb): crumb is BreadcrumbItem & { to: string } => Boolean(crumb.to))
+  return deduped.map((crumb, index) => ({
+    label: crumb.label,
+    to: index === deduped.length - 1 ? undefined : crumb.to,
+  }))
 }
