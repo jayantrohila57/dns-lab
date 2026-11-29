@@ -4,7 +4,7 @@ Self-hosted DNS infrastructure laboratory built around [CoreDNS](https://coredns
 
 ## Status
 
-Modular CoreDNS stack on Docker Compose with optional host split-DNS integration via `systemd-resolved` and `scripts/dns/`.
+Modular CoreDNS stack on Docker Compose with optional host split-DNS integration via `systemd-resolved`, a local Go zone API under `apps/api/`, and `scripts/dns/`.
 
 ## Repository layout
 
@@ -18,6 +18,7 @@ Modular CoreDNS stack on Docker Compose with optional host split-DNS integration
 | `scripts/dns/` | Install, register, status, and uninstall helpers |
 | `scripts/tests/` | DNS, health, and forwarding validation (`dns.sh`) |
 | `scripts/lib/` | Shared shell utilities (as they are added) |
+| `apps/api/` | Local HTTP API for authoritative zone record CRUD |
 | `infra/systemd/` | Unit and timer templates for resolver registration |
 | `docs/` | Design notes and runbooks |
 
@@ -68,7 +69,7 @@ The `dns-lab-register.timer` unit re-runs registration every **30 seconds** (`On
 - Validate configs and scripts before deploying.
 - Do not point host DNS or network interfaces at the lab without an explicit plan.
 
-See [AGENTS.md](AGENTS.md) for contributor and automation guidelines.
+See [AGENTS.md](AGENTS.md) for contributor and automation guidelines. Zone API details: [apps/api/README.md](apps/api/README.md).
 
 ## Versioning
 

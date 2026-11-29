@@ -1,22 +1,11 @@
-$ORIGIN infra.test.
-$TTL 60
-
-@ IN SOA ns1.infra.test. admin.infra.test. (
-    5       ; Serial
-    3600    ; Refresh
-    600     ; Retry
-    86400   ; Expire
-    60      ; Negative TTL
-)
-
-@       IN NS    ns1.infra.test.
-ns1     IN A     127.0.0.1
-
-@       IN A     127.0.0.1
-app     IN A     127.0.0.1
-api     IN A     127.0.0.1
-app     IN AAAA  ::1
-www     IN CNAME app.infra.test.
-@       IN TXT "environment=development"
-@       IN TXT "project=infra-lab"
-*       IN A     127.0.0.1
+infra.test.	60	IN	SOA	ns1.infra.test. admin.infra.test. 8 3600 600 86400 60
+infra.test.	60	IN	NS	ns1.infra.test.
+ns1.infra.test.	60	IN	A	127.0.0.1
+infra.test.	60	IN	A	127.0.0.1
+app.infra.test.	60	IN	A	127.0.0.1
+api.infra.test.	60	IN	A	127.0.0.1
+app.infra.test.	60	IN	AAAA	::1
+www.infra.test.	60	IN	CNAME	app.infra.test.
+infra.test.	60	IN	TXT	"environment=development"
+infra.test.	60	IN	TXT	"project=infra-lab"
+*.infra.test.	60	IN	A	127.0.0.1

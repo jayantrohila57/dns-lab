@@ -25,3 +25,8 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+infra/coredns/zones/*.api.lock
+infra/coredns/zones/*.api.pending
+infra/coredns/zones/.api-backups/
+infra/coredns/zones/.zone-write-*
