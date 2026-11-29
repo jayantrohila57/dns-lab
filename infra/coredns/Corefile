@@ -1,0 +1,9 @@
+infra.test:53 {
+    errors
+    log
+
+    hosts {
+        127.0.0.1 app.infra.test
+        ttl 60
+    }
+}

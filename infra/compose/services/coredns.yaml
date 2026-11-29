@@ -1,0 +1,14 @@
+services:
+  coredns:
+    image: ${COREDNS_IMAGE:?CoreDNS image is required}
+
+    command: ["-conf", "/Corefile"]
+
+    ports:
+      - "${COREDNS_BIND_ADDRESS}:${COREDNS_PORT}:${COREDNS_INTERNAL_PORT}/udp"
+      - "${COREDNS_BIND_ADDRESS}:${COREDNS_PORT}:${COREDNS_INTERNAL_PORT}/tcp"
+
+    volumes:
+      - ../coredns/Corefile:/Corefile:ro
+
+    restart: ${COREDNS_RESTART_POLICY}

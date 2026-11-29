@@ -1,7 +1,27 @@
+# Environment files
 .env
 .env.*
 !.env.example
-*.pem
+
+# Runtime data
+infra/data/*
+!infra/data/.gitkeep
+
+# Backups
+infra/backup/*
+!infra/backup/.gitkeep
+
+# Logs
+*.log
+
+# Private keys
 *.key
-secrets/
-backups/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
