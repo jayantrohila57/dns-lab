@@ -4,14 +4,16 @@ Self-hosted DNS infrastructure laboratory built around [CoreDNS](https://coredns
 
 ## Status
 
-Early scaffolding. CoreDNS configs, Compose stacks, and operational scripts will land incrementally under `infra/` and `scripts/`.
+Early scaffolding. A modular CoreDNS Compose stack is under `infra/compose/`; scripts and runbooks will land incrementally.
 
 ## Repository layout
 
 | Path | Purpose |
 |------|---------|
 | `infra/coredns/` | CoreDNS Corefile and zone data |
-| `infra/compose/` | Docker Compose service definitions |
+| `infra/compose/` | Docker Compose project and service fragments |
+| `infra/data/` | Local runtime state (gitignored except `.gitkeep`) |
+| `infra/backup/` | Backup artifacts (gitignored except `.gitkeep`) |
 | `scripts/` | Deployment and maintenance scripts |
 | `scripts/lib/` | Shared shell utilities (as they are added) |
 | `docs/` | Design notes and runbooks |

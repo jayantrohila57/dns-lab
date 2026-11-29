@@ -12,3 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project scaffolding (`infra/`, `scripts/`, `docs/`)
 - Contributor guidelines in `AGENTS.md`
 - README with repository layout and development notes
+- Modular Compose stack under `infra/compose/` with digest-pinned CoreDNS service
+- `infra/compose/.env.example` for local configuration
+- CoreDNS `Corefile` for `infra.test` (`app.infra.test` → `127.0.0.1`)
+- Runtime placeholder directories `infra/data/` and `infra/backup/`
+
+### Changed
+
+- Expanded `.gitignore` for runtime data, backups, logs, and editor artifacts
