@@ -2,6 +2,20 @@
 
 # shellcheck shell=bash
 
+DNS_LAB_ENV_KEYS=(
+    DNS_BRIDGE_NAME
+    COREDNS_NETWORK_IP
+    DNS_ROUTING_DOMAIN
+)
+
+env_key_allowed() {
+    local key=$1 k
+    for k in "${DNS_LAB_ENV_KEYS[@]}"; do
+        [[ "$key" == "$k" ]] && return 0
+    done
+    return 1
+}
+
 parse_env_file() {
     local file="${1:?env file path required}"
 
@@ -13,6 +27,8 @@ parse_env_file() {
         [[ "$line" =~ ^[[:space:]]*([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]] || continue
 
         local key="${BASH_REMATCH[1]}"
+        env_key_allowed "$key" || continue
+
         local value="${BASH_REMATCH[2]}"
         value="${value#"${value%%[![:space:]]*}"}"
         value="${value%"${value##*[![:space:]]}"}"
@@ -25,6 +41,36 @@ parse_env_file() {
 
         export "${key}=${value}"
     done <"$file"
+}
+
+validate_ipv4() {
+    local ip=$1
+    [[ "$ip" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] || return 1
+    local o1 o2 o3 o4
+    IFS=. read -r o1 o2 o3 o4 <<<"$ip"
+    for o in "$o1" "$o2" "$o3" "$o4"; do
+        [[ "$o" =~ ^[0-9]+$ ]] || return 1
+        (( o >= 0 && o <= 255 )) || return 1
+    done
+}
+
+validate_compose_network_env() {
+    require_compose_network_env
+
+    [[ "$DNS_BRIDGE_NAME" =~ ^[a-zA-Z0-9._-]{1,64}$ ]] || {
+        echo "Invalid DNS_BRIDGE_NAME: $DNS_BRIDGE_NAME" >&2
+        return 1
+    }
+
+    validate_ipv4 "$COREDNS_NETWORK_IP" || {
+        echo "Invalid COREDNS_NETWORK_IP: $COREDNS_NETWORK_IP" >&2
+        return 1
+    }
+
+    [[ "$DNS_ROUTING_DOMAIN" =~ ^[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*$ ]] || {
+        echo "Invalid DNS_ROUTING_DOMAIN: $DNS_ROUTING_DOMAIN" >&2
+        return 1
+    }
 }
 
 load_compose_env() {

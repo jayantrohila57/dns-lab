@@ -42,7 +42,7 @@ sudo ./scripts/dns/install.sh
 sudo ./scripts/dns/status.sh
 ```
 
-To remove registration and systemd units (requires a prior install; reads `/etc/dns-lab/environment`):
+To remove registration and systemd units (reads `/etc/dns-lab/environment` when present; exits cleanly if already removed):
 
 ```bash
 sudo ./scripts/dns/uninstall.sh

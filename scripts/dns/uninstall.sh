@@ -11,18 +11,24 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=scripts/lib/compose-env.sh
 source "$ROOT_DIR/scripts/lib/compose-env.sh"
 
-if [[ ! -f "$ENV_FILE" ]]; then
-    echo "No installed configuration at $ENV_FILE" >&2
-    exit 1
+timer_installed() { systemctl cat dns-lab-register.timer &>/dev/null; }
+scripts_installed() { [[ -x "$INSTALL_DIR/unregister.sh" ]]; }
+
+if [[ ! -f "$ENV_FILE" ]] && ! timer_installed && ! scripts_installed; then
+    echo "DNS Lab integration is not installed."
+    exit 0
 fi
 
-load_installed_env "$ENV_FILE"
-require_compose_network_env
-BRIDGE="${1:-$DNS_BRIDGE_NAME}"
+BRIDGE="${1:-br-dns-lab}"
+if [[ -f "$ENV_FILE" ]]; then
+    load_installed_env "$ENV_FILE"
+    validate_compose_network_env
+    BRIDGE="${1:-$DNS_BRIDGE_NAME}"
+fi
 
 echo "Stopping DNS registration timer..."
 
-if systemctl cat dns-lab-register.timer &>/dev/null; then
+if timer_installed; then
     sudo systemctl disable --now dns-lab-register.timer
 fi
 if systemctl cat dns-lab-register.service &>/dev/null; then
@@ -34,11 +40,15 @@ fi
 
 echo "Removing DNS registration..."
 
-if [[ ! -x "$INSTALL_DIR/unregister.sh" ]]; then
-    echo "Installed unregister script not found at $INSTALL_DIR/unregister.sh" >&2
-    exit 1
+if scripts_installed; then
+    sudo "$INSTALL_DIR/unregister.sh" "$BRIDGE"
+elif [[ -x "$ROOT_DIR/scripts/dns/unregister.sh" ]]; then
+    sudo "$ROOT_DIR/scripts/dns/unregister.sh" "$BRIDGE"
+elif ip link show "$BRIDGE" &>/dev/null; then
+    resolvectl revert "$BRIDGE"
+else
+    echo "No unregister helper available; bridge '$BRIDGE' not present."
 fi
-sudo "$INSTALL_DIR/unregister.sh" "$BRIDGE"
 
 echo "Removing systemd units..."
 
