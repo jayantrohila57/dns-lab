@@ -29,7 +29,7 @@ Modular CoreDNS stack on Docker Compose with optional host split-DNS integration
 
 ## Configuration
 
-Copy `infra/compose/.env.example` to `infra/compose/.env` and adjust values (bind address, port, bridge name, subnet, CoreDNS IP). Runtime `.env` files, secrets, and backups are not tracked in git.
+Copy `infra/compose/.env.example` to `infra/compose/.env` and adjust values (bind address, port, bridge name, subnet, CoreDNS IP, routing domain). Host install reads this file for split-DNS settings. Runtime `.env` files, secrets, and backups are not tracked in git.
 
 From `infra/compose/`, bring the stack up with `docker compose up -d` and query via `dig @127.0.0.1 -p 1053 app.infra.test`.
 
@@ -38,17 +38,24 @@ From `infra/compose/`, bring the stack up with `docker compose up -d` and query 
 After the stack is running and `br-dns-lab` exists, install host integration (requires sudo):
 
 ```bash
-./scripts/dns/install.sh
-./scripts/dns/status.sh
+sudo ./scripts/dns/install.sh
+sudo ./scripts/dns/status.sh
 ```
 
-To remove registration and systemd units:
+To remove registration and systemd units (safe to run more than once):
 
 ```bash
-./scripts/dns/uninstall.sh
+sudo ./scripts/dns/uninstall.sh
 ```
 
-Manual registration: `./scripts/dns/register.sh br-dns-lab 172.30.0.2 infra.test`
+Manual registration (uses `DNS_BRIDGE_NAME`, `COREDNS_NETWORK_IP`, and `DNS_ROUTING_DOMAIN` from `infra/compose/.env`):
+
+```bash
+set -a && source infra/compose/.env && set +a
+sudo ./scripts/dns/register.sh "$DNS_BRIDGE_NAME" "$COREDNS_NETWORK_IP" "$DNS_ROUTING_DOMAIN"
+```
+
+The `dns-lab-register.timer` unit re-runs registration every **30 minutes** (`OnCalendar=*:0/30:00`).
 
 ## Development
 

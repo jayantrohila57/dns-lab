@@ -1,9 +1,9 @@
 [Unit]
-Description=Maintain DNS Lab resolver registration
+Description=Maintain DNS Lab resolver registration (every 30 minutes)
 
 [Timer]
-OnCalendar=*-*-* *:*:00/30
-AccuracySec=1s
+OnCalendar=*:0/30:00
+AccuracySec=1min
 
 [Install]
 WantedBy=timers.target

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
+### Fixed
+
+- Systemd timer interval: use 30-minute `OnCalendar` instead of 30-second firing
+- Render systemd register unit from `infra/compose/.env` (`DNS_BRIDGE_NAME`, `COREDNS_NETWORK_IP`, `DNS_ROUTING_DOMAIN`)
+- Install rollback on failure; idempotent uninstall
+- README `sudo` usage and env-based manual registration
+
+### Added
+
+- `scripts/lib/compose-env.sh` shared loader for compose network variables
+- `DNS_ROUTING_DOMAIN` in `.env.example`
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
@@ -37,5 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded `.gitignore` for runtime data, backups, logs, and editor artifacts
 - `AGENTS.md` defines full prepare-then-commit workflow (version, changelog, tag before `git commit` is final step)
 
+[0.2.1]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.1.0

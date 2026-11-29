@@ -1,8 +1,8 @@
 [Unit]
 Description=Register DNS Lab split DNS
 After=systemd-resolved.service docker.service
-ConditionPathExists=/sys/class/net/br-dns-lab
+ConditionPathExists=/sys/class/net/@DNS_BRIDGE_NAME@
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/libexec/dns-lab/register.sh br-dns-lab 172.30.0.2 infra.test
+ExecStart=/usr/local/libexec/dns-lab/register.sh @DNS_BRIDGE_NAME@ @COREDNS_NETWORK_IP@ @DNS_ROUTING_DOMAIN@
