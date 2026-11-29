@@ -38,7 +38,7 @@ export function AlertDialogViewport({
   return (
     <AlertDialogPrimitive.Viewport
       className={cn(
-        'fixed inset-0 z-50 grid grid-rows-[1fr_auto_3fr] justify-items-center p-4',
+        'fixed inset-0 z-50 grid grid-rows-[1fr_auto_3fr] justify-items-center p-2',
         className,
       )}
       data-slot="alert-dialog-viewport"
@@ -83,8 +83,27 @@ export function AlertDialogHeader({
 }: React.ComponentProps<'div'>): React.ReactElement {
   return (
     <div
-      className={cn('flex flex-col gap-2 p-6 text-center max-sm:pb-4 sm:text-left', className)}
+      className={cn(
+        'flex flex-col gap-2 p-4 text-center in-[[data-slot=alert-dialog-popup]:has([data-slot=alert-dialog-panel])]:pb-3 max-sm:pb-4 sm:text-left',
+        className,
+      )}
       data-slot="alert-dialog-header"
+      {...props}
+    />
+  )
+}
+
+export function AlertDialogPanel({
+  className,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  return (
+    <div
+      className={cn(
+        'px-6 pb-4 pt-1 in-[[data-slot=alert-dialog-popup]:has([data-slot=alert-dialog-header])]:pt-1',
+        className,
+      )}
+      data-slot="alert-dialog-panel"
       {...props}
     />
   )
@@ -100,7 +119,7 @@ export function AlertDialogFooter({
   return (
     <div
       className={cn(
-        'flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end sm:rounded-b-[calc(var(--radius-2xl)-1px)]',
+        'flex flex-col-reverse gap-2 px-4 sm:flex-row sm:justify-end sm:rounded-b-[calc(var(--radius-2xl)-1px)]',
         variant === 'default' && 'border-t bg-muted/72 py-4',
         variant === 'bare' && 'pb-6',
         className,

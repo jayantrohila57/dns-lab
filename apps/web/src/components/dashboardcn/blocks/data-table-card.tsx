@@ -58,6 +58,8 @@ export interface DataTableCardProps<TData extends RowData>
   /** Replaces the pagination row, e.g. with a "view all" link. */
   footer?: React.ReactNode
   embedded?: boolean
+  /** Passed to `DataTableContent` (e.g. `table-fixed` column widths). */
+  tableClassName?: string
 }
 
 /**
@@ -99,6 +101,7 @@ function DataTableCard<TData extends RowData>({
   rowProps,
   renderRow,
   embedded = false,
+  tableClassName,
   className,
   ...props
 }: DataTableCardProps<TData>) {
@@ -137,6 +140,7 @@ function DataTableCard<TData extends RowData>({
         <DataTableSelectionBar table={table}>{selectionActions}</DataTableSelectionBar>
       ) : null}
       <DataTableContent
+        className={tableClassName}
         table={table}
         loading={loading}
         pending={pending}
@@ -183,10 +187,10 @@ function DataTableCard<TData extends RowData>({
       </EmbeddedBlockBody>
       {showFooter ? (
         embedded ? (
-          <div className="pt-2">
+          <div className="m-0 p-0 pt-1">
             {footer ?? (
               <DataTablePagination
-                className="w-full"
+                className="h-7 w-full [&_button]:h-7"
                 pageSizeOptions={pageSizeOptions}
                 table={table}
               />

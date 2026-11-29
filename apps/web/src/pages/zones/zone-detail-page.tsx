@@ -3,14 +3,12 @@ import { AlertCircle, FileEdit } from 'lucide-react'
 import { useCallback, useMemo } from 'react'
 import { PageLayout } from '@/components/page-layout'
 import { PageRefreshButton } from '@/components/page-refresh-button'
-import { RefreshTimeBadge } from '@/components/refresh-time-badge'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { toastManager } from '@/components/ui/toast'
+import { ZonePageMeta } from '@/components/zone-page-meta'
 import { useZoneDetailPage } from '@/hooks/use-zone-detail-page'
 import { isApiError } from '@/lib/api/errors'
 import { appPageLayoutProps } from '@/lib/app-page-layout'
-import { ZoneKindIcon } from '@/lib/overview/zone-kind-icon'
 import { pageMeta } from '@/lib/route-meta'
 import { zoneScopedPageTitle } from '@/lib/zones/page-title'
 import type { ZoneDetailTableActions } from '@/lib/zones/zone-detail-columns'
@@ -85,19 +83,15 @@ export function ZoneDetailPage() {
         </div>
       }
       details={
-        <div className="flex flex-wrap items-center gap-2">
-          {page.metadata ? (
-            <Badge className="gap-1 font-normal" size="sm" variant="outline">
-              <ZoneKindIcon className="size-3" kind={page.metadata.kind} />
-              {page.metadata.kind === 'reverse' ? 'Reverse' : 'Forward'}
-            </Badge>
-          ) : null}
-          <RefreshTimeBadge updatedAt={page.lastUpdated} />
-        </div>
+        <ZonePageMeta
+          fqdn={page.metadata?.fqdn ?? page.fqdn ?? null}
+          kind={page.metadata?.kind ?? null}
+          updatedAt={page.lastUpdated}
+        />
       }
     >
       {notFound ? (
-        <div className="border-border/60 bg-muted/30 mb-3 flex flex-col items-start gap-2 rounded-xl border px-4 py-6 text-sm">
+        <div className="border-border/60 bg-muted/30 mb-3 flex flex-col items-start gap-2 rounded-xl border px-4 py-4 text-sm">
           <p className="font-medium">Zone not found</p>
           <p className="text-muted-foreground text-xs">
             No authoritative zone matches <span className="font-mono">{page.fqdn || '…'}</span>.

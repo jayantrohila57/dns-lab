@@ -30,7 +30,7 @@ export function ZonesStatCard({
 
   return (
     <Card className={cn('flex min-w-0 flex-col', className)}>
-      <CardHeader className="relative gap-2 p-5 pb-1 pr-11">
+      <CardHeader className="relative gap-2 p-2 pb-1 pr-11">
         <div className="flex items-start gap-2">
           <span className="bg-muted/60 text-foreground flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/60 [&>svg]:size-4">
             <Icon aria-hidden />
@@ -63,7 +63,7 @@ export function ZonesStatCard({
           </TooltipProvider>
         </div>
       </CardHeader>
-      <CardPanel className={cn('px-5 pb-5 pt-0', contentClassName)}>{children}</CardPanel>
+      <CardPanel className={cn('px-2 pb-5 pt-0', contentClassName)}>{children}</CardPanel>
     </Card>
   )
 }

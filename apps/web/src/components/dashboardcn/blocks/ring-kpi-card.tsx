@@ -122,7 +122,7 @@ function RingKpiTile({
         embedded &&
           !split &&
           'flex-1 justify-center gap-2 pt-2 first:pt-0 not-first:border-t not-first:border-border/50',
-        !embedded && 'bg-card min-w-0 flex-[1_1_13rem] gap-4 p-5',
+        !embedded && 'bg-card min-w-0 flex-[1_1_13rem] gap-4 p-2',
       )}
     >
       <div

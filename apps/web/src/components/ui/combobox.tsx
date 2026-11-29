@@ -22,9 +22,10 @@ export function Combobox<Value, Multiple extends boolean | undefined = false, It
   props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>,
 ): React.ReactElement {
   const chipsRef = React.useRef<Element | null>(null)
+  const { modal = false, ...rest } = props
   return (
-    <ComboboxContext.Provider value={{ chipsRef, multiple: !!props.multiple }}>
-      <ComboboxPrimitive.Root {...props} />
+    <ComboboxContext.Provider value={{ chipsRef, multiple: !!rest.multiple }}>
+      <ComboboxPrimitive.Root modal={modal} {...rest} />
     </ComboboxContext.Provider>
   )
 }
@@ -168,7 +169,7 @@ export function ComboboxPopup({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        className="z-50 select-none"
+        className="z-[100] select-none"
         data-slot="combobox-positioner"
         side={side}
         sideOffset={sideOffset}

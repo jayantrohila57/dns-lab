@@ -30,6 +30,7 @@ describe('api schemas', () => {
       serial: 1,
       records: [
         {
+          class: 'IN',
           editable: true,
           id: '1',
           name: 'www',
@@ -39,6 +40,8 @@ describe('api schemas', () => {
         },
       ],
     }
-    expect(zoneViewSchema.parse(data).records[0]?.editable).toBe(true)
+    const parsed = zoneViewSchema.parse(data)
+    expect(parsed.records[0]?.editable).toBe(true)
+    expect(parsed.records[0]?.class).toBe('IN')
   })
 })

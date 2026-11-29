@@ -8,9 +8,9 @@ import {
 } from '@/lib/overview/records'
 
 const sample: ZoneRecord[] = [
-  { editable: true, id: '1', name: 'a', ttl: 300, type: 'A', value: '1' },
-  { editable: false, id: '2', name: 'b', ttl: 300, type: 'A', value: '2' },
-  { editable: true, id: '3', name: 'c', ttl: 300, type: 'MX', value: '10 mail' },
+  { class: 'IN', editable: true, id: '1', name: 'a', ttl: 300, type: 'A', value: '1' },
+  { class: 'IN', editable: false, id: '2', name: 'b', ttl: 300, type: 'A', value: '2' },
+  { class: 'IN', editable: true, id: '3', name: 'c', ttl: 300, type: 'MX', value: '10 mail' },
 ]
 
 describe('record aggregation', () => {

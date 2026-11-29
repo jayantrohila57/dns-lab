@@ -1,4 +1,3 @@
-import { useNavigate } from '@tanstack/react-router'
 import { Table2 } from 'lucide-react'
 import { useMemo } from 'react'
 import { DataTableCard } from '@/components/dashboardcn/blocks/data-table-card'
@@ -11,6 +10,15 @@ import {
   type ManagedZoneTableActions,
 } from '@/lib/overview/managed-zones-columns'
 import { overviewCardDescriptions } from '@/lib/overview/overview-card-descriptions'
+import { cn } from '@/lib/utils'
+
+const managedZonesTableClassName = cn(
+  '[&_table]:table-fixed [&_table]:w-full',
+  '[&_th:first-child]:w-[38%] [&_td:first-child]:w-[38%]',
+  '[&_th:first-child]:min-w-[12rem] [&_td:first-child]:min-w-[12rem]',
+  '[&_th:nth-child(3)]:min-w-[7rem] [&_td:nth-child(3)]:min-w-[7rem]',
+  '[&_th:nth-child(4)]:min-w-[5.5rem] [&_td:nth-child(4)]:min-w-[5.5rem]',
+)
 
 const CARD = {
   description: overviewCardDescriptions.managedTable,
@@ -28,22 +36,14 @@ export function OverviewManagedZonesTable({
   loading,
   error,
 }: OverviewManagedZonesTableProps) {
-  const navigate = useNavigate()
-
   const actions = useMemo<ManagedZoneTableActions>(
     () => ({
       copyZoneName: (name) => {
         void navigator.clipboard.writeText(name)
         toastManager.add({ title: 'Zone name copied', type: 'success' })
       },
-      viewZone: (zoneParam) => {
-        navigate({ params: { zone: zoneParam }, to: '/zones/$zone' })
-      },
-      viewZoneRecords: (zoneParam) => {
-        navigate({ params: { zone: zoneParam }, to: '/zones/$zone/records' })
-      },
     }),
-    [navigate],
+    [],
   )
 
   const columns = useMemo(() => createManagedZonesColumns(actions), [actions])
@@ -76,7 +76,7 @@ export function OverviewManagedZonesTable({
   return (
     <OverviewMetricCard
       className="min-h-[22rem]"
-      contentClassName="min-h-[14rem]"
+      contentClassName="min-h-[14rem] flex flex-col gap-3"
       description={CARD.description}
       icon={Table2}
       title={CARD.title}
@@ -91,6 +91,7 @@ export function OverviewManagedZonesTable({
         pageSize={10}
         showPagination={zones ? zones.length > 10 : false}
         showViewOptions={false}
+        tableClassName={managedZonesTableClassName}
         title=""
       />
     </OverviewMetricCard>

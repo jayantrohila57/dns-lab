@@ -28,7 +28,7 @@ export const pageMeta = {
     breadcrumbParam: 'zone',
   } satisfies AppRouteMeta,
   zoneRecords: {
-    title: 'Zone records',
+    title: 'Manage DNS Records',
     description: 'Inspect and edit resource records for the selected zone.',
     breadcrumb: 'Records',
   },

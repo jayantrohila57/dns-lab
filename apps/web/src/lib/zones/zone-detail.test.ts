@@ -16,6 +16,7 @@ const sampleView: ZoneView = {
   record_count: 5,
   records: [
     {
+      class: 'IN',
       id: '1',
       name: 'infra.test.',
       type: 'SOA',
@@ -24,6 +25,7 @@ const sampleView: ZoneView = {
       editable: false,
     },
     {
+      class: 'IN',
       id: '2',
       name: 'infra.test.',
       type: 'NS',
@@ -32,6 +34,7 @@ const sampleView: ZoneView = {
       editable: false,
     },
     {
+      class: 'IN',
       id: '3',
       name: 'app.infra.test.',
       type: 'A',
@@ -40,6 +43,7 @@ const sampleView: ZoneView = {
       editable: true,
     },
     {
+      class: 'IN',
       id: '4',
       name: 'app.infra.test.',
       type: 'AAAA',
@@ -48,6 +52,7 @@ const sampleView: ZoneView = {
       editable: true,
     },
     {
+      class: 'IN',
       id: '5',
       name: 'mail.infra.test.',
       type: 'MX',

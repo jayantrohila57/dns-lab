@@ -27,7 +27,7 @@ Keep responsibilities narrow and depend on abstractions, not concrete UI framewo
 
 | Layer                   | Path                                                              | Responsibility                                                                                                       |
 | ----------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Domain / pure logic** | `src/lib/overview/*`, `src/lib/zones/*`, `src/lib/api/schemas.ts` | Aggregations, zone list stats/filters/columns, health math, routing helpers — no React, no `fetch` in domain helpers |
+| **Domain / pure logic** | `src/lib/overview/*`, `src/lib/zones/*`, `src/lib/records/*`, `src/lib/api/schemas.ts` | Aggregations, zone list and record stats/filters/columns, rdata/form helpers, health math, routing — no React, no `fetch` in domain helpers |
 | **I/O**                 | `src/lib/api/client.ts`, `queries.ts`, `probes.ts`                | HTTP, TanStack Query option factories, probe execution                                                               |
 | **Composition hooks**   | `src/hooks/*`                                                     | Wire queries to domain; expose view-model shapes to pages — no presentation markup                                   |
 | **Pages & feature UI**  | `src/pages/*`                                                     | Route-level layout, loading/error states, inject actions into reusable column/chart config                           |

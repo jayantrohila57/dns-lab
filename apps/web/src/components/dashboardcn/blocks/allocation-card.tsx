@@ -181,7 +181,7 @@ function AllocationCard({
               ? 'gap-2 p-0 text-xs'
               : compact
                 ? 'gap-2 px-3 py-2 text-xs'
-                : 'gap-4 p-6 pt-0 text-sm @max-sm/card:gap-2',
+                : 'gap-4 p-4 pt-0 text-sm @max-sm/card:gap-2',
           )}
         >
           {stat ? (

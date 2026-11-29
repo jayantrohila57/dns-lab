@@ -125,7 +125,7 @@ export function SheetHeader({
 }: useRender.ComponentProps<'div'>): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex flex-col gap-2 p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 max-sm:pb-4',
+      'flex flex-col gap-2 p-4 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 max-sm:pb-4',
       className,
     ),
     'data-slot': 'sheet-header',
@@ -148,7 +148,7 @@ export function SheetFooter({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end',
+      'flex flex-col-reverse gap-2 px-4 sm:flex-row sm:justify-end',
       variant === 'default' && 'border-t bg-muted/72 py-4',
       variant === 'bare' &&
         'in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pt-3 pt-4 pb-6',

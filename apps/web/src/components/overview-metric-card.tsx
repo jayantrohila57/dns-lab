@@ -42,7 +42,7 @@ export function OverviewMetricCard({
 
   return (
     <Card className={cn('flex h-full min-w-0 flex-col', className)}>
-      <CardHeader className="relative gap-2 p-5 pb-1 pr-11">
+      <CardHeader className="relative gap-2 p-2 pb-1 pr-11">
         <div className="flex items-start gap-2">
           <span className="bg-muted/60 text-foreground flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/60 [&>svg]:size-4">
             <Icon aria-hidden />
@@ -77,13 +77,13 @@ export function OverviewMetricCard({
         </div>
       </CardHeader>
       <CardPanel
-        className={cn('flex min-h-0 flex-1 flex-col gap-1 px-5 pb-5 pt-0', contentClassName)}
+        className={cn('flex min-h-0 flex-1 flex-col gap-1 px-2 pb-5 pt-0', contentClassName)}
       >
         {children}
       </CardPanel>
       <CardFooter
         className={cn(
-          'text-muted-foreground min-h-7 px-5 pb-5 pt-0 text-xs leading-snug',
+          'text-muted-foreground min-h-7 px-2 pb-5 pt-0 text-xs leading-snug',
           !footer && 'invisible',
         )}
       >

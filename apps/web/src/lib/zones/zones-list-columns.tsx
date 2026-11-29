@@ -31,7 +31,6 @@ import { classifyZoneKind } from '@/lib/overview/zones'
 import { cn } from '@/lib/utils'
 
 export type ZonesListTableActions = {
-  viewZone: (zoneParam: string) => void
   viewZoneRecords: (zoneParam: string) => void
   copyZoneName: (name: string) => void
   copySerial: (serial: number) => void
@@ -120,7 +119,8 @@ export function createZonesListColumns(
       sortFn: 'text',
     }),
     columnHelper.accessor('serial', {
-      size: 100,
+      minSize: 112,
+      size: 120,
       header: ({ column }) => (
         <SortableIconHeader column={column as SortableColumn} icon={Hash} label="SOA serial" />
       ),
@@ -131,7 +131,8 @@ export function createZonesListColumns(
       ),
     }),
     columnHelper.accessor('record_count', {
-      size: 72,
+      minSize: 88,
+      size: 96,
       header: ({ column }) => (
         <SortableIconHeader
           align="right"
@@ -169,9 +170,6 @@ export function createZonesListColumns(
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => actions.viewZone(zone)}>
-                  View zone details
-                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => actions.viewZoneRecords(zone)}>
                   Manage DNS records
                 </DropdownMenuItem>

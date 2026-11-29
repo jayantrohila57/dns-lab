@@ -16,13 +16,10 @@ export function HealthStatusBadge({
 }: HealthStatusBadgeProps) {
   return (
     <span
-      className={cn(
-        'inline-flex h-8 items-center gap-1.5 text-xs font-normal tabular-nums',
-        className,
-      )}
+      className={cn('inline-flex items-center gap-1.5 text-xs font-normal tabular-nums', className)}
     >
       {loading ? (
-        <Loader2 aria-hidden className="text-muted-foreground size-3.5 shrink-0 animate-spin" />
+        <Loader2 aria-hidden className="size-3.5 shrink-0 animate-spin" />
       ) : (
         <span
           aria-hidden
@@ -30,7 +27,7 @@ export function HealthStatusBadge({
           style={{ backgroundColor: statusColor }}
         />
       )}
-      <span className="text-foreground">{loading ? 'Checking…' : statusWord}</span>
+      <span>{loading ? 'Checking…' : statusWord}</span>
     </span>
   )
 }

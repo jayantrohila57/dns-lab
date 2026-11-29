@@ -26,10 +26,21 @@ export const zoneRecordSchema = z.object({
   id: z.string(),
   name: z.string(),
   type: z.string(),
+  class: z.string(),
   ttl: z.number(),
   value: z.string(),
   editable: z.boolean(),
 })
+
+/** JSON body for zone record create/update (backend accepts only these fields). */
+export const zoneRecordWriteBodySchema = z.object({
+  name: z.string(),
+  type: z.string(),
+  ttl: z.number(),
+  value: z.string(),
+})
+
+export type ZoneRecordWriteBody = z.infer<typeof zoneRecordWriteBodySchema>
 
 export const zoneViewSchema = zoneSummarySchema.extend({
   records: z.array(zoneRecordSchema),

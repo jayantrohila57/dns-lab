@@ -230,7 +230,7 @@ export function DrawerHeader({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex flex-col gap-2 p-6 in-[[data-slot=drawer-popup]:has([data-slot=drawer-panel])]:pb-3 max-sm:pb-4',
+      'flex flex-col gap-2 p-4 in-[[data-slot=drawer-popup]:has([data-slot=drawer-panel])]:pb-3 max-sm:pb-4',
       !allowSelection && 'cursor-default',
       className,
     ),
@@ -256,7 +256,7 @@ export function DrawerFooter({
 }): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'flex flex-col-reverse gap-2 px-6 pb-(--safe-area-inset-bottom,0px) sm:flex-row sm:justify-end',
+      'flex flex-col-reverse gap-2 px-4 pb-(--safe-area-inset-bottom,0px) sm:flex-row sm:justify-end',
       !allowSelection && 'cursor-default',
       variant === 'default' &&
         'border-t bg-muted/72 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+--spacing(4))]',

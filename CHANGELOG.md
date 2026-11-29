@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-29
+
+### Added
+
+- Manage DNS Records page at `/zones/$zone/records`: searchable table, type/name filters, create/edit sheet, and delete confirmation with optimistic refresh
+- Zone record API client (`lib/api/zone-records.ts`) with Zod schemas, field-level error mapping (`record-errors.ts`), and TanStack Query mutations via `useZoneRecordsPage` / `useZoneRecordsMutations`
+- Record domain helpers under `lib/records/` (rdata parsing, form schema, filters, table columns, revision tokens) with Vitest coverage
+- Shared `ZonePageMeta` header strip (FQDN, zone kind, last updated) on zone detail and records routes
+
+### Changed
+
+- Card and dashboard block padding tightened for denser tables; `DataTableCard` accepts `tableClassName` and refined embedded pagination sizing
+- Select popups use scrollable lists with visible scrollbars; dialog/drawer/sheet/alert-dialog footers use consistent `px-4` padding
+- Zone and overview table columns, refresh badge, and health badge styling aligned with compact shell chrome
+- Global table cell padding tokens (`index.css`); combobox command list keyboard focus behavior adjusted
+
+### Fixed
+
+- Embedded data table pagination row alignment and compact height on zone records and zones list tables
+- Zone detail and records pages: loading/error handling, route meta, and links between zone summary and record management
+
 ## [0.8.0] - 2026-11-29
 
 ### Added

@@ -78,7 +78,7 @@ function RevenueRingCard({
       <CardContent
         className={cn(
           'flex flex-col items-center',
-          embedded ? 'gap-2 p-0' : compact ? 'gap-2 px-3 py-2.5' : 'gap-4 px-4 py-5 sm:gap-5',
+          embedded ? 'gap-2 p-0' : compact ? 'gap-2 px-3 py-2.5' : 'gap-4 px-4 py-4 sm:gap-5',
         )}
       >
         <RadialGauge

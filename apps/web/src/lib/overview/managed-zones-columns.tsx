@@ -12,7 +12,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import type { ZoneSummary } from '@/lib/api/schemas'
@@ -22,8 +21,6 @@ import { classifyZoneKind } from '@/lib/overview/zones'
 
 /** Row actions the table needs; pages wire routing and side effects (DIP). */
 export type ManagedZoneTableActions = {
-  viewZone: (zoneParam: string) => void
-  viewZoneRecords: (zoneParam: string) => void
   copyZoneName: (name: string) => void
 }
 
@@ -34,13 +31,15 @@ export function createManagedZonesColumns(
 ): DataTableColumnDef<ZoneSummary>[] {
   return [
     columnHelper.accessor('name', {
+      minSize: 280,
+      size: 380,
       header: () => <IconColumnHeader icon={Globe} label="Zone" />,
       cell: ({ getValue }) => {
         const name = getValue()
         const zone = zoneRouteParam(name)
         return (
           <Link
-            className="text-foreground hover:text-primary block max-w-[14rem] truncate font-mono text-xs font-medium underline-offset-2 hover:underline"
+            className="text-foreground hover:text-primary block min-w-0 max-w-full truncate font-mono text-xs font-medium underline-offset-2 hover:underline"
             params={{ zone }}
             title={name}
             to="/zones/$zone"
@@ -52,6 +51,7 @@ export function createManagedZonesColumns(
     }),
     columnHelper.display({
       id: 'type',
+      size: 108,
       header: () => <IconColumnHeader icon={Network} label="Type" />,
       cell: ({ row }) => {
         const kind = classifyZoneKind(row.original.name)
@@ -64,6 +64,8 @@ export function createManagedZonesColumns(
       },
     }),
     columnHelper.accessor('serial', {
+      minSize: 112,
+      size: 120,
       header: () => <IconColumnHeader icon={Hash} label="SOA serial" />,
       cell: ({ getValue }) => (
         <span className="text-muted-foreground tabular-nums text-xs">
@@ -72,18 +74,24 @@ export function createManagedZonesColumns(
       ),
     }),
     columnHelper.accessor('record_count', {
+      minSize: 88,
+      size: 96,
       header: () => <IconColumnHeader icon={Database} label="Records" />,
       cell: ({ getValue }) => (
-        <span className="text-foreground tabular-nums text-xs font-semibold">
-          {formatNumber(getValue(), { format: 'number', maximumFractionDigits: 0 })}
-        </span>
+        <div className="text-end">
+          <span className="text-foreground tabular-nums text-xs font-semibold">
+            {formatNumber(getValue(), { format: 'number', maximumFractionDigits: 0 })}
+          </span>
+        </div>
       ),
     }),
     columnHelper.display({
       id: 'actions',
+      size: 48,
+      enableSorting: false,
+      enableHiding: false,
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => {
-        const zone = zoneRouteParam(row.original.name)
         return (
           <div className="flex justify-end">
             <DropdownMenu>
@@ -97,13 +105,6 @@ export function createManagedZonesColumns(
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => actions.viewZone(zone)}>
-                  View zone details
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => actions.viewZoneRecords(zone)}>
-                  View zone records
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => actions.copyZoneName(row.original.name)}>
                   Copy zone name
                 </DropdownMenuItem>

@@ -131,9 +131,6 @@ export function ZonesAuthoritativeTable({
         void navigator.clipboard.writeText(name)
         toastManager.add({ title: 'Zone name copied', type: 'success' })
       },
-      viewZone: (zoneParam) => {
-        navigate({ params: { zone: zoneParam }, to: '/zones/$zone' })
-      },
       viewZoneRecords: (zoneParam) => {
         navigate({ params: { zone: zoneParam }, to: '/zones/$zone/records' })
       },
@@ -163,7 +160,7 @@ export function ZonesAuthoritativeTable({
   if (error) {
     return (
       <ZonesStatCard description={CARD.description} icon={Table2} title={CARD.title}>
-        <div className="text-muted-foreground flex flex-col items-center gap-2 py-6 text-xs">
+        <div className="text-muted-foreground flex flex-col items-center gap-2 py-4 text-xs">
           <span>Could not load zones from the API.</span>
           <Button onClick={() => void onRetry()} size="sm" variant="outline">
             Retry
@@ -205,8 +202,10 @@ export function ZonesAuthoritativeTable({
       <DataTableContent
         className={cn(
           '[&_table]:table-fixed [&_table]:w-full',
-          '[&_th:first-child]:w-[46%] [&_td:first-child]:w-[46%]',
-          '[&_th:first-child]:min-w-[14rem] [&_td:first-child]:min-w-[14rem]',
+          '[&_th:first-child]:w-[38%] [&_td:first-child]:w-[38%]',
+          '[&_th:first-child]:min-w-[12rem] [&_td:first-child]:min-w-[12rem]',
+          '[&_th:nth-child(3)]:min-w-[7rem] [&_td:nth-child(3)]:min-w-[7rem]',
+          '[&_th:nth-child(4)]:min-w-[5.5rem] [&_td:nth-child(4)]:min-w-[5.5rem]',
           isRefreshing && zones && 'opacity-80 transition-opacity',
         )}
         density="compact"

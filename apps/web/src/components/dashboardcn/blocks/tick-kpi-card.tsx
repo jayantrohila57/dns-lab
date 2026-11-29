@@ -67,7 +67,7 @@ function TickKpiTile({
         'flex min-w-0 flex-col',
         embedded
           ? 'flex-1 justify-center gap-1.5 pt-2 first:pt-0 not-first:border-t not-first:border-border/50'
-          : 'bg-card gap-4 p-5',
+          : 'bg-card gap-4 p-2',
         !embedded && 'flex-[1_1_14rem]',
       )}
     >
