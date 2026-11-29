@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+### Added
+
+- `scripts/dns/register.sh` and `unregister.sh` for split DNS via `resolvectl` on the Compose bridge
+- `scripts/dns/install.sh` and `uninstall.sh` to install libexec scripts and systemd units on the host
+- `scripts/dns/status.sh` to inspect bridge, resolver registration, and timer state
+- Systemd oneshot service and 30-minute timer (`infra/systemd/dns-lab-register.*`)
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
@@ -28,4 +37,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded `.gitignore` for runtime data, backups, logs, and editor artifacts
 - `AGENTS.md` defines full prepare-then-commit workflow (version, changelog, tag before `git commit` is final step)
 
+[0.2.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.1.0
