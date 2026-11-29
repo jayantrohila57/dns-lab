@@ -44,6 +44,31 @@ When explicitly requested to release:
 
 During ordinary development, record changes under `Unreleased` without bumping the version.
 
+## Commit Workflow
+
+Use this checklist when the user asks to **commit**. Do **not** bump `VERSION` or create a Git tag.
+
+1. Review staged and unstaged changes.
+2. Validate configurations and scripts that changed.
+3. Update `CHANGELOG.md` under **Unreleased** with concrete bullets.
+4. Update `README.md` when the change affects operators or layout.
+5. Stage intentional files only (never `.env`, secrets, or backups).
+6. Commit with a descriptive, imperative subject within 72 characters.
+
+## Release and Tags
+
+**Who creates version tags:** the agent, only when the user explicitly asks to **release** (or tags a version). Ordinary **commit** requests never include a tag or `VERSION` bump.
+
+When releasing:
+
+1. Follow **Release Workflow** above (validate, docs, bump `VERSION`, move **Unreleased** entries into a new `## [X.Y.Z] — date` section in `CHANGELOG.md`).
+2. Commit using the **Release** commit format below.
+3. Create an **annotated** tag `vX.Y.Z` pointing at that commit, where `X.Y.Z` matches `VERSION`.
+4. Verify tag name, `VERSION`, and `CHANGELOG` agree before any push.
+5. Push commits and tags only after explicit user approval.
+
+Never create, move, or delete tags without an explicit release request and approval.
+
 ## Commit Format
 
     Release vX.Y.Z

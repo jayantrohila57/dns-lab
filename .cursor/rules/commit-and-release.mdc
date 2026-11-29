@@ -1,0 +1,25 @@
+---
+description: Commit vs release — CHANGELOG, VERSION, and annotated tags
+alwaysApply: true
+---
+
+# Commit and release (dns-lab)
+
+## User says **commit**
+
+- Validate changed infra/scripts (e.g. `docker compose config`).
+- Update `CHANGELOG.md` → **Unreleased** only.
+- Update `README.md` if operators need to know.
+- **Do not** change `VERSION` or run `git tag`.
+
+## User says **release**
+
+- Run full **Release Workflow** in `AGENTS.md`.
+- Bump `VERSION`, finalize `CHANGELOG`, tag **`vX.Y.Z`** (annotated) matching `VERSION`.
+- Agent creates the tag only on this explicit request—not on every commit.
+- No push without user approval.
+
+## Tags
+
+- Format: `v` + SemVer from `VERSION` (e.g. `v0.1.0`).
+- Annotated tags only; lightweight tags are not used for releases.
