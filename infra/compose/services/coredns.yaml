@@ -7,6 +7,8 @@ services:
     ports:
       - "${COREDNS_BIND_ADDRESS}:${COREDNS_PORT}:${COREDNS_INTERNAL_PORT}/udp"
       - "${COREDNS_BIND_ADDRESS}:${COREDNS_PORT}:${COREDNS_INTERNAL_PORT}/tcp"
+      - "${COREDNS_BIND_ADDRESS}:8080:8080/tcp"
+      - "${COREDNS_BIND_ADDRESS}:8181:8181/tcp"
 
     volumes:
       - ../coredns/Corefile:/Corefile:ro

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
+### Added
+
+- CoreDNS `health` and `ready` HTTP endpoints on `127.0.0.1:8080` and `8181` inside the container
+- Compose publishes health/readiness ports on `COREDNS_BIND_ADDRESS`
+- `status.sh` probes `/health`, `/ready`, and `dig` for `app.infra.test`
+
 ## [0.2.4] - 2026-11-29
 
 ### Fixed
@@ -76,6 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded `.gitignore` for runtime data, backups, logs, and editor artifacts
 - `AGENTS.md` defines full prepare-then-commit workflow (version, changelog, tag before `git commit` is final step)
 
+[0.3.0]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.3.0
 [0.2.4]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.4
 [0.2.3]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.3
 [0.2.2]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.2

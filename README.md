@@ -42,6 +42,8 @@ sudo ./scripts/dns/install.sh
 sudo ./scripts/dns/status.sh
 ```
 
+CoreDNS exposes HTTP **liveness** (`/health` on port `8080`) and **readiness** (`/ready` on port `8181`) on the compose bind address. `status.sh` also probes `app.infra.test` via `dig` on the DNS port.
+
 To remove registration and systemd units (reads `/etc/dns-lab/environment` when present; exits cleanly if already removed):
 
 ```bash
