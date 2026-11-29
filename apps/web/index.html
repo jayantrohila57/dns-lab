@@ -49,6 +49,48 @@
     />
     <meta name="twitter:image" content="__APP_ORIGIN__/og-image.svg" />
     <meta name="twitter:image:alt" content="DNS Manager — Infrastructure and Networking" />
+
+    <!-- Match theme before React / next-themes to avoid light flash on refresh (FOUC). -->
+    <style id="dns-lab-theme-init">
+      html {
+        color-scheme: light dark;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: #fafafa;
+        color: #262626;
+      }
+      html.dark,
+      html.dark body {
+        background-color: #0a0a0a;
+        color: #f5f5f5;
+      }
+      #root {
+        min-height: 100vh;
+      }
+    </style>
+    <script>
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('theme')
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          let dark = false
+          if (stored === 'dark') {
+            dark = true
+          } else if (stored === 'light') {
+            dark = false
+          } else if (stored === 'system' || stored == null) {
+            dark = prefersDark
+          }
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        } catch {
+          /* private mode / blocked storage */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

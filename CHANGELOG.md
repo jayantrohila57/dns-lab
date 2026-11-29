@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-11-29
+
+### Added
+
+- Overview page-level degraded status rail, record-loading detection, and skeleton placeholders to limit layout shift
+- Theme init script in `index.html` to prevent light flash on refresh; `ThemeProvider` mounted from `main.tsx`
+- Global thumb-only scrollbar styling (wider handle, hidden track and arrows)
+
+### Changed
+
+- Overview widgets use stable min-heights, reserved card footers, and per-card loading/error/empty states
+- Custom `ScrollArea` thumbs aligned with native scrollbar sizing
+
+### Fixed
+
+- Dark mode no longer flashes white while the bundle loads
+- Record-backed overview cards wait for per-zone fetches instead of showing empty charts
+
 ## [0.6.0] - 2026-11-29
 
 ### Added

@@ -76,11 +76,14 @@ export function OverviewMetricCard({
       <CardPanel className={cn('flex min-h-0 flex-1 flex-col gap-1 px-5 pb-5 pt-0', contentClassName)}>
         {children}
       </CardPanel>
-      {footer ? (
-        <CardFooter className="text-muted-foreground px-5 pb-5 pt-0 text-xs leading-snug">
-          {footer}
-        </CardFooter>
-      ) : null}
+      <CardFooter
+        className={cn(
+          'text-muted-foreground min-h-7 px-5 pb-5 pt-0 text-xs leading-snug',
+          !footer && 'invisible',
+        )}
+      >
+        {footer ?? '\u00a0'}
+      </CardFooter>
     </Card>
   )
 }

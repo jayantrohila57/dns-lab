@@ -45,21 +45,44 @@ export function OverviewManagedZonesTable({ zones, loading, error }: OverviewMan
 
   if (error) {
     return (
-      <OverviewBlockState description={CARD.description} icon={Table2} title={CARD.title}>
+      <OverviewBlockState
+        className="min-h-[22rem]"
+        description={CARD.description}
+        icon={Table2}
+        title={CARD.title}
+      >
         Could not load zones from the API.
       </OverviewBlockState>
     )
   }
 
+  if (loading) {
+    return (
+      <OverviewBlockState
+        className="min-h-[22rem]"
+        description={CARD.description}
+        icon={Table2}
+        placeholder="table"
+        title={CARD.title}
+      />
+    )
+  }
+
   return (
-    <OverviewMetricCard description={CARD.description} icon={Table2} title={CARD.title}>
+    <OverviewMetricCard
+      className="min-h-[22rem]"
+      contentClassName="min-h-[14rem]"
+      description={CARD.description}
+      icon={Table2}
+      title={CARD.title}
+    >
       <DataTableCard
         columns={columns}
         data={zones ?? []}
         density="compact"
         embedded
         emptyMessage="No managed zones yet."
-        loading={loading}
+        loading={false}
         pageSize={10}
         showPagination={zones ? zones.length > 10 : false}
         showViewOptions={false}

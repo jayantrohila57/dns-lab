@@ -49,6 +49,10 @@
   --code: var(--color-white);
   --code-foreground: var(--foreground);
   --code-highlight: --alpha(var(--color-black) / 4%);
+  --scrollbar-thumb: color-mix(in srgb, var(--foreground) 32%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--foreground) 48%, transparent);
+  --scrollbar-track: transparent;
+  --scrollbar-size: 0.75rem;
 }
 
 .dark {
@@ -248,5 +252,51 @@
   samp,
   pre {
     font-family: var(--font-mono);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    scrollbar-width: auto;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar'])) {
+    scrollbar-width: auto;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+    background: transparent;
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar-track {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border: none;
+    border-radius: 9999px;
+    min-height: 2.5rem;
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar-button,
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar-button:single-button {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  :where(html, body, *:not([data-slot='scroll-area-scrollbar']))::-webkit-scrollbar-corner {
+    background: transparent;
   }
 }

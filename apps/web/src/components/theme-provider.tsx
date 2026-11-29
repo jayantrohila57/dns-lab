@@ -11,7 +11,9 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       attribute="class"
       defaultTheme="system"
       disableTransitionOnChange
+      enableColorScheme
       enableSystem
+      storageKey="theme"
     >
       {children}
     </NextThemesProvider>

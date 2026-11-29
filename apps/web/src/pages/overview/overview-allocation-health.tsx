@@ -1,4 +1,4 @@
-import { Activity, CircleCheck, Loader2, Server, ShieldCheck } from 'lucide-react'
+import { Activity, CircleCheck, Server, ShieldCheck } from 'lucide-react'
 import { TickKpiCard } from '@/components/dashboardcn/blocks/tick-kpi-card'
 import { OverviewBlockState } from '@/components/overview-block-state'
 import { OverviewMetricCard } from '@/components/overview-metric-card'
@@ -17,21 +17,33 @@ const CARD = {
 type OverviewAllocationHealthProps = {
   health: InfrastructureHealth
   loading: boolean
+  errored: boolean
 }
 
-export function OverviewAllocationHealth({ health, loading }: OverviewAllocationHealthProps) {
+export function OverviewAllocationHealth({ health, errored, loading }: OverviewAllocationHealthProps) {
   if (loading) {
     return (
-      <OverviewBlockState description={CARD.description} icon={Loader2} title={CARD.title}>
-        Loading health checks…
+      <OverviewBlockState
+        description={CARD.description}
+        icon={Activity}
+        placeholder="tick-rows"
+        title={CARD.title}
+      />
+    )
+  }
+
+  if (errored) {
+    return (
+      <OverviewBlockState description={CARD.description} icon={Activity} title={CARD.title}>
+        Could not reach health endpoints. Check that the API is running.
       </OverviewBlockState>
     )
   }
 
   return (
     <OverviewMetricCard
-      className="min-h-0 flex-1"
-      contentClassName="min-h-0 flex-1"
+      className="min-h-0 h-full flex-1"
+      contentClassName="min-h-[10.5rem] flex-1"
       description={CARD.description}
       icon={Activity}
       title={CARD.title}

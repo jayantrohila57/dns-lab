@@ -14,8 +14,10 @@ import { formatNumber } from '@/components/dashboardcn/lib/format'
 import { RecordTypeIcon } from '@/lib/overview/record-type-icon'
 import { ZoneKindIcon } from '@/lib/overview/zone-kind-icon'
 import { pageMeta } from '@/lib/route-meta'
+import { overviewPageAriaBusy } from '@/lib/overview/overview-page-state'
 import { OverviewAllocationHealth } from '@/pages/overview/overview-allocation-health'
 import { OverviewManagedZonesTable } from '@/pages/overview/overview-managed-zones-table'
+import { OverviewPageBannerView } from '@/pages/overview/overview-page-banner'
 
 function formatRefreshTime(date: Date | null): string {
   if (!date) {
@@ -35,6 +37,9 @@ export function OverviewPage() {
   const protectedCount = dash.editableCounts?.protected ?? 0
   const totalRecords =
     dash.totalRecordsDetailed ?? (dash.zones.isError ? null : dash.totalRecordsFromZones)
+  const zoneCount = dash.zones.data?.length ?? 0
+  const zonesReady = !dash.zones.isPending && !dash.zones.isError
+  const recordsPending = dash.zones.isPending || dash.recordsLoading
 
   return (
     <PageLayout
@@ -45,7 +50,7 @@ export function OverviewPage() {
       toolbar={
         <div className="flex flex-wrap items-center gap-2.5">
           <Badge
-            className="h-7 gap-1.5 px-2.5 text-xs font-normal tabular-nums"
+            className="h-7 min-w-[7.5rem] gap-1.5 px-2.5 text-xs font-normal tabular-nums"
             variant={dash.healthLoading ? 'secondary' : 'outline'}
           >
             <span
@@ -81,12 +86,24 @@ export function OverviewPage() {
         </div>
       }
     >
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-12 xl:items-stretch">
-        <div className="flex min-h-0 flex-col xl:col-span-4">
-          <OverviewAllocationHealth health={dash.health} loading={dash.healthLoading} />
+      <OverviewPageBannerView banner={dash.pageBanner} />
+      <div
+        aria-busy={overviewPageAriaBusy({
+          healthLoading: dash.healthLoading,
+          recordsLoading: dash.recordsLoading,
+          zonesPending: dash.zones.isPending,
+        })}
+        className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-12 xl:items-stretch"
+      >
+        <div className="flex min-h-[18rem] min-w-0 flex-col xl:col-span-4">
+          <OverviewAllocationHealth
+            errored={dash.healthErrored}
+            health={dash.health}
+            loading={dash.healthLoading}
+          />
         </div>
 
-        <div className="flex min-h-0 flex-col xl:col-span-4">
+        <div className="flex min-h-[18rem] min-w-0 flex-col xl:col-span-4">
           {dash.recordsUnavailable ? (
             <OverviewBlockState
               description="Editable vs protected record counts from zone record APIs."
@@ -95,18 +112,25 @@ export function OverviewPage() {
             >
               Record details are unavailable.
             </OverviewBlockState>
-          ) : dash.zones.isPending ? (
+          ) : recordsPending ? (
+            <OverviewBlockState
+              description="Editable vs protected record counts from zone record APIs."
+              icon={Database}
+              placeholder="ring"
+              title="DNS Records"
+            />
+          ) : zonesReady && zoneCount === 0 ? (
             <OverviewBlockState
               description="Editable vs protected record counts from zone record APIs."
               icon={Database}
               title="DNS Records"
             >
-              Loading records…
+              No zones configured — add a zone to see record breakdowns.
             </OverviewBlockState>
           ) : (
             <OverviewMetricCard
-              className="min-h-0 flex-1"
-              contentClassName="min-h-0 flex-1"
+              className="min-h-0 h-full flex-1"
+              contentClassName="min-h-[10.5rem] flex-1"
               description="Editable vs protected record counts from loaded zones."
               footer={
                 dash.recordsPartial
@@ -149,7 +173,7 @@ export function OverviewPage() {
           )}
         </div>
 
-        <div className="flex min-h-0 flex-col md:col-span-2 xl:col-span-4">
+        <div className="flex min-h-[18rem] min-w-0 flex-col md:col-span-2 xl:col-span-4">
           {dash.zones.isError ? (
             <OverviewBlockState
               description="Forward vs reverse zones and record share by zone type."
@@ -162,14 +186,21 @@ export function OverviewPage() {
             <OverviewBlockState
               description="Forward vs reverse zones and record share by zone type."
               icon={Globe2}
+              placeholder="stage-stack"
+              title="Managed Zones"
+            />
+          ) : zonesReady && zoneCount === 0 ? (
+            <OverviewBlockState
+              description="Forward vs reverse zones and record share by zone type."
+              icon={Globe2}
               title="Managed Zones"
             >
-              Loading zones…
+              No zones configured.
             </OverviewBlockState>
           ) : dash.dualZones ? (
             <OverviewMetricCard
-              className="min-h-0 flex-1"
-              contentClassName="min-h-0 flex-1"
+              className="min-h-0 h-full flex-1"
+              contentClassName="min-h-[10.5rem] flex-1"
               description="Forward vs reverse zones and record share by zone type."
               icon={Globe2}
               title="Managed Zones"
@@ -206,10 +237,18 @@ export function OverviewPage() {
                 title=""
               />
             </OverviewMetricCard>
-          ) : null}
+          ) : (
+            <OverviewBlockState
+              description="Forward vs reverse zones and record share by zone type."
+              icon={Globe2}
+              title="Managed Zones"
+            >
+              Zone metrics are unavailable.
+            </OverviewBlockState>
+          )}
         </div>
 
-        <div className="flex min-h-0 flex-col xl:col-span-7">
+        <div className="flex min-h-[18rem] min-w-0 flex-col xl:col-span-7">
           {dash.recordsUnavailable ? (
             <OverviewBlockState
               description="Relative share of each DNS record type vs the most common type."
@@ -218,19 +257,39 @@ export function OverviewPage() {
             >
               Unable to load records for aggregation.
             </OverviewBlockState>
-          ) : dash.zones.isPending ? (
+          ) : recordsPending ? (
+            <OverviewBlockState
+              description="Relative share of each DNS record type vs the most common type."
+              icon={Layers}
+              placeholder="stage-rows"
+              title="Record Type Distribution"
+            />
+          ) : zonesReady && zoneCount === 0 ? (
             <OverviewBlockState
               description="Relative share of each DNS record type vs the most common type."
               icon={Layers}
               title="Record Type Distribution"
             >
-              Loading…
+              No zones configured.
+            </OverviewBlockState>
+          ) : dash.recordTypeBreakdown.length === 0 ? (
+            <OverviewBlockState
+              description="Relative share of each DNS record type vs the most common type."
+              icon={Layers}
+              title="Record Type Distribution"
+            >
+              No DNS records in loaded zones.
             </OverviewBlockState>
           ) : (
             <OverviewMetricCard
-              className="min-h-0 flex-1"
-              contentClassName="min-h-0 justify-start pt-0"
+              className="min-h-0 h-full flex-1"
+              contentClassName="min-h-[11rem] justify-start pt-0"
               description="Relative share of each DNS record type vs the most common type."
+              footer={
+                dash.recordsPartial
+                  ? 'Partial record data — distribution reflects loaded zones only.'
+                  : undefined
+              }
               icon={Layers}
               title="Record Type Distribution"
             >
@@ -257,7 +316,7 @@ export function OverviewPage() {
           )}
         </div>
 
-        <div className="flex min-h-0 flex-col xl:col-span-5">
+        <div className="flex min-h-[18rem] min-w-0 flex-col xl:col-span-5">
           {dash.zones.isError ? (
             <OverviewBlockState
               description="Relative record volume per authoritative zone."
@@ -270,20 +329,29 @@ export function OverviewPage() {
             <OverviewBlockState
               description="Relative record volume per authoritative zone."
               icon={Map}
+              placeholder="bar-list"
               title="Records by Zone"
-            >
-              Loading…
-            </OverviewBlockState>
-          ) : (
-            <OverviewMetricCard
-              className="min-h-0 flex-1"
-              contentClassName="min-h-0 items-start justify-start pt-0"
+            />
+          ) : zoneCount === 0 ? (
+            <OverviewBlockState
               description="Relative record volume per authoritative zone."
               icon={Map}
               title="Records by Zone"
             >
-              {dash.zoneBars.length === 0 ? (
-                <p className="text-muted-foreground text-xs">No zones configured.</p>
+              No zones configured.
+            </OverviewBlockState>
+          ) : (
+            <OverviewMetricCard
+              className="min-h-0 h-full flex-1"
+              contentClassName="min-h-[11rem] items-start justify-start pt-0"
+              description="Relative record volume per authoritative zone."
+              icon={Map}
+              title="Records by Zone"
+            >
+              {dash.zoneBars.every((row) => row.value === 0) ? (
+                <p className="text-muted-foreground flex min-h-[11rem] items-center text-xs">
+                  All zones report zero records.
+                </p>
               ) : (
                 <BarList
                   className="w-full"
@@ -302,7 +370,7 @@ export function OverviewPage() {
           )}
         </div>
 
-        <div className="xl:col-span-12">
+        <div className="flex min-h-[22rem] min-w-0 flex-col xl:col-span-12">
           <OverviewManagedZonesTable
             error={dash.zones.isError}
             loading={dash.zones.isPending}

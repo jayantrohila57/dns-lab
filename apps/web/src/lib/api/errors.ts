@@ -11,3 +11,13 @@ export class ApiError extends Error {
 export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError
 }
+
+export function formatQueryError(error: unknown): string {
+  if (isApiError(error)) {
+    return `${error.message} (HTTP ${error.status})`
+  }
+  if (error instanceof Error) {
+    return error.message
+  }
+  return 'Unknown error'
+}

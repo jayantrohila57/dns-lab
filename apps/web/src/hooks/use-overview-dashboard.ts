@@ -12,6 +12,7 @@ import type { ZoneSummary, ZoneView } from '@/lib/api/schemas'
 import { computeInfrastructureHealth } from '@/lib/overview/health'
 import {
   type QuerySnapshot,
+  recordsDataLoading,
   recordsDataPartial,
   recordsDataUnavailable,
 } from '@/lib/overview/partial-failures'
@@ -21,6 +22,8 @@ import {
   mergeZoneRecords,
   zoneRecordBars,
 } from '@/lib/overview/records'
+import { formatQueryError } from '@/lib/api/errors'
+import { deriveOverviewPageBanner } from '@/lib/overview/overview-page-state'
 import { computeDualZoneMetrics } from '@/lib/overview/zones'
 
 export function useOverviewDashboard() {
@@ -60,7 +63,30 @@ export function useOverviewDashboard() {
   )
 
   const recordsUnavailable = recordsDataUnavailable(zones.isError, zoneList.length, recordSnapshots)
+  const recordsLoading = recordsDataLoading(zones.isError, zoneList.length, recordSnapshots)
   const recordsPartial = recordsDataPartial(recordSnapshots)
+
+  const healthErrored = useMemo(() => {
+    if (healthLoading) {
+      return false
+    }
+    const hasProbeData =
+      apiHealth.data !== undefined ||
+      dnsHealth.data !== undefined ||
+      dnsReady.data !== undefined
+    if (hasProbeData) {
+      return false
+    }
+    return apiHealth.isError || dnsHealth.isError || dnsReady.isError
+  }, [
+    healthLoading,
+    apiHealth.data,
+    apiHealth.isError,
+    dnsHealth.data,
+    dnsHealth.isError,
+    dnsReady.data,
+    dnsReady.isError,
+  ])
 
   const mergedRecords = useMemo(() => mergeZoneRecords(zoneViews), [zoneViews])
 
@@ -117,6 +143,51 @@ export function useOverviewDashboard() {
     zones.isFetching ||
     recordQueries.some((q) => q.isFetching)
 
+  const hasCachedData = useMemo(
+    () =>
+      apiHealth.data !== undefined ||
+      dnsHealth.data !== undefined ||
+      dnsReady.data !== undefined ||
+      zones.data !== undefined,
+    [apiHealth.data, dnsHealth.data, dnsReady.data, zones.data],
+  )
+
+  const zonesPending = zones.isPending && !zones.data
+  const zonesReady = !zones.isError && !zonesPending
+
+  const pageBanner = useMemo(
+    () =>
+      deriveOverviewPageBanner({
+        hasCachedData,
+        healthErrored,
+        healthLoading,
+        healthStatusWord: health.statusWord,
+        isRefreshing,
+        recordsLoading,
+        recordsPartial,
+        recordsUnavailable,
+        zoneCount: zoneList.length,
+        zonesError: zones.isError,
+        zonesErrorMessage: zones.error ? formatQueryError(zones.error) : undefined,
+        zonesPending,
+        zonesReady,
+      }),
+  [
+    hasCachedData,
+    healthErrored,
+    healthLoading,
+    health.statusWord,
+    isRefreshing,
+    recordsLoading,
+    recordsPartial,
+    recordsUnavailable,
+    zoneList.length,
+    zones.error,
+    zones.isError,
+    zonesPending,
+    zonesReady,
+  ])
+
   const refetchAll = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: queryKeys.overviewRoot })
     setManualRefreshAt(new Date())
@@ -133,7 +204,9 @@ export function useOverviewDashboard() {
     },
     recordQueries,
     recordsUnavailable,
+    recordsLoading,
     recordsPartial,
+    healthErrored,
     editableCounts,
     recordTypeBreakdown,
     dualZones,
@@ -143,5 +216,7 @@ export function useOverviewDashboard() {
     lastSuccessfulRefresh,
     isRefreshing,
     refetchAll,
+    pageBanner,
+    hasCachedData,
   }
 }

@@ -33,3 +33,18 @@ export function recordsDataPartial(recordQueries: QuerySnapshot[]): boolean {
   const success = countSuccessfulQueries(recordQueries)
   return failed > 0 && success > 0
 }
+
+/** True while the zone list is available but per-zone record queries are still fetching. */
+export function recordsDataLoading(
+  zonesFailed: boolean,
+  zoneCount: number,
+  recordQueries: QuerySnapshot[],
+): boolean {
+  if (zonesFailed || zoneCount === 0) {
+    return false
+  }
+  if (recordsDataUnavailable(zonesFailed, zoneCount, recordQueries)) {
+    return false
+  }
+  return recordQueries.some((q) => q.isPending)
+}
