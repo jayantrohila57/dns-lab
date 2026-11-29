@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-11-29
+
+### Fixed
+
+- Install rollback restores per-file artifacts, timer enable/active/disabled states, and prior resolver registration
+- Timer/resolver capture avoids `set -e` exit on disabled or inactive units
+- Validated with path-mocked install failure, uninstall twice, and reinstall-from-disabled integration tests
+
 ## [0.2.3] - 2026-11-29
 
 ### Fixed
@@ -68,6 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded `.gitignore` for runtime data, backups, logs, and editor artifacts
 - `AGENTS.md` defines full prepare-then-commit workflow (version, changelog, tag before `git commit` is final step)
 
+[0.2.4]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.4
 [0.2.3]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.3
 [0.2.2]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.2
 [0.2.1]: https://github.com/jayantrohila57/dns-lab/releases/tag/v0.2.1
