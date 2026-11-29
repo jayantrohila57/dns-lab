@@ -3,8 +3,8 @@
 import type * as React from 'react'
 import { EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
 import type { NumberFormat } from '@/components/dashboardcn/lib/format'
-import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
 import { ChartTooltipProvider, ChartTooltipRow } from '@/components/dashboardcn/ui/chart-tooltip'
+import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
 import { TickBar } from '@/components/dashboardcn/ui/tick-bar'
 import { CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
@@ -76,25 +76,35 @@ function TickKpiTile({
           <span
             className={cn(
               'text-muted-foreground shrink-0 [&>svg]:size-3.5',
-              !embedded && 'bg-muted/50 flex size-9 items-center justify-center rounded-lg border [&>svg]:size-4',
+              !embedded &&
+                'bg-muted/50 flex size-9 items-center justify-center rounded-lg border [&>svg]:size-4',
               embedded && 'size-4',
             )}
           >
             {metric.icon}
           </span>
         ) : null}
-        <span className="min-w-0 flex-1 truncate text-xs font-medium sm:text-sm">{metric.label}</span>
+        <span className="min-w-0 flex-1 truncate text-xs font-medium sm:text-sm">
+          {metric.label}
+        </span>
         {metric.action ? <span className="shrink-0">{metric.action}</span> : null}
       </div>
       <div className="flex flex-wrap items-baseline gap-x-1.5">
         <MetricValue
           value={metric.value}
           {...options}
-          className={cn('font-semibold tracking-tight', compact || embedded ? 'text-lg' : 'text-2xl')}
+          className={cn(
+            'font-semibold tracking-tight',
+            compact || embedded ? 'text-lg' : 'text-2xl',
+          )}
         />
         <span className="text-muted-foreground text-xs tabular-nums sm:text-sm">
           of{' '}
-          <MetricValue value={metric.max} {...options} suffix={metric.unit ? ` ${metric.unit}` : undefined} />
+          <MetricValue
+            value={metric.max}
+            {...options}
+            suffix={metric.unit ? ` ${metric.unit}` : undefined}
+          />
         </span>
       </div>
       <TickBar
@@ -122,7 +132,9 @@ function TickKpiCard({
     <ChartTooltipProvider>
       <div
         className={cn(
-          embedded ? 'flex min-h-0 flex-1 flex-col justify-evenly' : 'bg-border flex flex-wrap gap-px',
+          embedded
+            ? 'flex min-h-0 flex-1 flex-col justify-evenly'
+            : 'bg-border flex flex-wrap gap-px',
         )}
       >
         {metrics.map((metric, index) => (
@@ -146,11 +158,7 @@ function TickKpiCard({
       slot="tick-kpi-card"
       {...props}
     >
-      {embedded ? (
-        body
-      ) : (
-        <CardContent className="px-0">{body}</CardContent>
-      )}
+      {embedded ? body : <CardContent className="px-0">{body}</CardContent>}
     </EmbeddedBlockRoot>
   )
 }

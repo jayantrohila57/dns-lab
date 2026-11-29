@@ -1,10 +1,10 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { OverviewMetricCard } from '@/components/overview-metric-card'
 import {
   OverviewPlaceholder,
   type OverviewPlaceholderLayout,
 } from '@/components/overview-widget-skeletons'
-import { OverviewMetricCard } from '@/components/overview-metric-card'
 import { cn } from '@/lib/utils'
 
 const SHELL = 'min-h-0 h-full flex-1' as const
@@ -33,7 +33,9 @@ export function OverviewBlockState({
     <OverviewMetricCard
       className={cn(SHELL, className)}
       contentClassName={cn(
-        placeholder ? 'min-h-0 flex-1' : 'text-muted-foreground flex min-h-[10.5rem] flex-1 items-center text-xs',
+        placeholder
+          ? 'min-h-0 flex-1'
+          : 'text-muted-foreground flex min-h-[10.5rem] flex-1 items-center text-xs',
       )}
       description={description}
       footer={footer}

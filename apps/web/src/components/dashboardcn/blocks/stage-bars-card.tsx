@@ -1,7 +1,7 @@
 'use client'
 
-import * as React from 'react'
 import { ChevronDown } from 'lucide-react'
+import * as React from 'react'
 
 import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
 import { formatNumber, type NumberFormat } from '@/components/dashboardcn/lib/format'
@@ -10,12 +10,7 @@ import { DeltaBadge } from '@/components/dashboardcn/ui/delta-badge'
 import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
 import { TickBar } from '@/components/dashboardcn/ui/tick-bar'
 import { Button } from '@/components/ui/button'
-import {
-  CardAction,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -172,70 +167,69 @@ function StageBarsCard({
     formatNumber(share, { format: 'percent', maximumFractionDigits: 0 })
 
   const headlineBlock = (
-  <>
-    {!embedded && title ? <CardDescription>{title}</CardDescription> : null}
-    <MetricValue
-      value={headline?.value ?? 0}
-      format={format}
-      currency={currency}
-      className={cn(
-        'font-semibold tabular-nums tracking-tight',
-        compact || embedded ? 'text-xl' : 'text-3xl',
-      )}
-    />
-    <div
-      className={cn(
-        'flex min-h-5 items-center gap-1.5',
-        compact || embedded ? 'text-xs' : 'text-sm',
-      )}
-    >
-      {hovered ? (
-        <span className="text-muted-foreground truncate">
-          {hovered.name}
-          {hovered !== stages[0] ? (
-            <>
-              {' · '}
-              <span className="text-foreground font-medium tabular-nums">
-                {percent(hovered.share)}
-              </span>{' '}
-              of {stages[0]?.name}
-            </>
-          ) : null}
-        </span>
-      ) : (
-        <>
-          {delta !== undefined ? (
-            <DeltaBadge delta={delta} invert={invertDelta} variant="soft" />
-          ) : null}
-          {deltaLabel ? <span className="text-muted-foreground">{deltaLabel}</span> : null}
-        </>
-      )}
-    </div>
-  </>
+    <>
+      {!embedded && title ? <CardDescription>{title}</CardDescription> : null}
+      <MetricValue
+        value={headline?.value ?? 0}
+        format={format}
+        currency={currency}
+        className={cn(
+          'font-semibold tabular-nums tracking-tight',
+          compact || embedded ? 'text-xl' : 'text-3xl',
+        )}
+      />
+      <div
+        className={cn(
+          'flex min-h-5 items-center gap-1.5',
+          compact || embedded ? 'text-xs' : 'text-sm',
+        )}
+      >
+        {hovered ? (
+          <span className="text-muted-foreground truncate">
+            {hovered.name}
+            {hovered !== stages[0] ? (
+              <>
+                {' · '}
+                <span className="text-foreground font-medium tabular-nums">
+                  {percent(hovered.share)}
+                </span>{' '}
+                of {stages[0]?.name}
+              </>
+            ) : null}
+          </span>
+        ) : (
+          <>
+            {delta !== undefined ? (
+              <DeltaBadge delta={delta} invert={invertDelta} variant="soft" />
+            ) : null}
+            {deltaLabel ? <span className="text-muted-foreground">{deltaLabel}</span> : null}
+          </>
+        )}
+      </div>
+    </>
   )
 
-  const rangePicker =
-    ranges?.length ? (
-      <DropdownMenu>
-        <DropdownMenuTrigger>
-          <Button variant="outline" size="sm">
-            {current?.label}
-            <ChevronDown className="text-muted-foreground" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuRadioGroup value={range} onValueChange={setRange}>
-            {ranges.map((option) => (
-              <DropdownMenuRadioItem key={option.value} value={option.value}>
-                {option.label}
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ) : caption ? (
-      <span className="text-muted-foreground text-sm">{caption}</span>
-    ) : null
+  const rangePicker = ranges?.length ? (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button variant="outline" size="sm">
+          {current?.label}
+          <ChevronDown className="text-muted-foreground" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup value={range} onValueChange={setRange}>
+          {ranges.map((option) => (
+            <DropdownMenuRadioItem key={option.value} value={option.value}>
+              {option.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ) : caption ? (
+    <span className="text-muted-foreground text-sm">{caption}</span>
+  ) : null
 
   const spreadEmbedded = stackedEmbedded && stages.length <= 8
   const scrollEmbedded = stackedEmbedded && stages.length > 8
@@ -258,7 +252,7 @@ function StageBarsCard({
   const denseRowMeter = (stage: (typeof stages)[number]) =>
     meter === 'ticks' ? (
       <TickBar
-        className="h-3 w-full gap-px"
+        className="h-3 w-full gap-0.5"
         color={stage.fill}
         segments={compact || embedded ? Math.min(segments, 16) : segments}
         value={stage.share * 100}
@@ -281,7 +275,7 @@ function StageBarsCard({
     <div
       data-slot="stage-bars"
       role="list"
-      className={cn('flex w-full min-w-0 flex-col gap-1.5', listClassName)}
+      className={cn('flex w-full min-w-0 flex-col gap-2.5', listClassName)}
       onMouseLeave={() => setActive(null)}
     >
       {stages.map((stage, index) => (
@@ -369,7 +363,9 @@ function StageBarsCard({
                   style={{ backgroundColor: stage.fill, opacity: stage.opacity }}
                 />
               )}
-              <span className="min-w-0 flex-1 truncate text-xs font-medium sm:text-sm">{stage.name}</span>
+              <span className="min-w-0 flex-1 truncate text-xs font-medium sm:text-sm">
+                {stage.name}
+              </span>
             </div>
             <div className="flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
               <MetricValue
@@ -386,16 +382,20 @@ function StageBarsCard({
                 share
               </span>
               {stage.subLabel ? (
-                <span className="text-muted-foreground w-full text-[10px] sm:w-auto">{stage.subLabel}</span>
+                <span className="text-muted-foreground w-full text-[10px] sm:w-auto">
+                  {stage.subLabel}
+                </span>
               ) : null}
             </div>
             {denseRowMeter(stage)}
           </ChartTooltipRow>
         ))}
       </div>
-    ) : inlineStageRows(
+    ) : (
+      inlineStageRows(
         embedded && stages.length > 8 ? 'min-h-0 max-h-full overflow-y-auto pr-0.5' : undefined,
       )
+    )
   ) : (
     <div
       data-slot="stage-bars"
@@ -433,9 +433,7 @@ function StageBarsCard({
             </div>
           </div>
           <span className="flex items-baseline justify-end gap-2 text-sm tabular-nums">
-            <span className="font-medium">
-              {formatNumber(stage.value, { format, currency })}
-            </span>
+            <span className="font-medium">{formatNumber(stage.value, { format, currency })}</span>
             <span className="text-muted-foreground w-9 text-right text-xs">
               {percent(stage.share)}
             </span>
@@ -447,12 +445,7 @@ function StageBarsCard({
 
   const tiles =
     showTiles && stages.length > 0 ? (
-      <div
-        className={cn(
-          'grid grid-cols-2 gap-2',
-          !embedded && '@xs/card:grid-cols-3',
-        )}
-      >
+      <div className={cn('grid grid-cols-2 gap-2', !embedded && '@xs/card:grid-cols-3')}>
         {stages.map((stage, index) => (
           <div
             key={stage.name}
@@ -512,12 +505,8 @@ function StageBarsCard({
         embedded={embedded}
       >
         {showHeadline ? headlineBlock : null}
-        {embedded && rangePicker ? (
-          <div className="flex justify-end">{rangePicker}</div>
-        ) : null}
-        <ChartTooltipProvider>
-          {bars}
-        </ChartTooltipProvider>
+        {embedded && rangePicker ? <div className="flex justify-end">{rangePicker}</div> : null}
+        <ChartTooltipProvider>{bars}</ChartTooltipProvider>
         {tiles}
       </EmbeddedBlockBody>
     </EmbeddedBlockRoot>

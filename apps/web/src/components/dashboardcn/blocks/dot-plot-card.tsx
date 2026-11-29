@@ -1,13 +1,12 @@
 'use client'
 
-import * as React from "react"
-
-import { cn } from "@/lib/utils"
-import { type NumberFormat } from "@/components/dashboardcn/lib/format"
+import * as React from 'react'
 import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
+import type { NumberFormat } from '@/components/dashboardcn/lib/format'
+import { DotPlot } from '@/components/dashboardcn/ui/dot-plot'
+import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
 import { CardAction, CardHeader, CardTitle } from '@/components/ui/card'
-import { DotPlot } from "@/components/dashboardcn/ui/dot-plot"
-import { MetricValue } from "@/components/dashboardcn/ui/metric-value"
+import { cn } from '@/lib/utils'
 
 export interface DotPlotCardProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   title: string
@@ -47,12 +46,12 @@ function formatSigned(value: number, format: NumberFormat, currency: string) {
   const key = `${format}:${currency}`
   let formatter = signedFormatters.get(key)
   if (!formatter) {
-    formatter = new Intl.NumberFormat("en-US", {
-      ...(format === "currency" ? { style: "currency", currency } : {}),
-      ...(format === "percent" ? { style: "percent" } : {}),
-      ...(format === "compact" ? { notation: "compact" } : {}),
-      signDisplay: "exceptZero",
-      maximumFractionDigits: format === "number" ? 0 : 1,
+    formatter = new Intl.NumberFormat('en-US', {
+      ...(format === 'currency' ? { style: 'currency', currency } : {}),
+      ...(format === 'percent' ? { style: 'percent' } : {}),
+      ...(format === 'compact' ? { notation: 'compact' } : {}),
+      signDisplay: 'exceptZero',
+      maximumFractionDigits: format === 'number' ? 0 : 1,
     })
     signedFormatters.set(key, formatter)
   }
@@ -63,17 +62,17 @@ function formatSigned(value: number, format: NumberFormat, currency: string) {
 function DotPlotCard({
   title,
   value,
-  format = "number",
-  currency = "USD",
+  format = 'number',
+  currency = 'USD',
   data,
   labels,
-  peakLabel = "Peak",
+  peakLabel = 'Peak',
   delta,
-  deltaLabel = "vs last period",
-  deltaFormat = format === "compact" ? "number" : format,
-  color = "var(--chart-1)",
+  deltaLabel = 'vs last period',
+  deltaFormat = format === 'compact' ? 'number' : format,
+  color = 'var(--chart-1)',
   rows = 6,
-  valueFormatter = (columnValue) => columnValue.toLocaleString("en-US"),
+  valueFormatter = (columnValue) => columnValue.toLocaleString('en-US'),
   action,
   compact = false,
   embedded = false,
@@ -99,41 +98,41 @@ function DotPlotCard({
 
   const grid = (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 @sm:grid-cols-[auto_minmax(0,1fr)_auto]">
-          {pill !== null ? (
-            <span className="bg-muted text-muted-foreground col-span-2 justify-self-center rounded-full px-3 py-1.5 text-xs whitespace-nowrap @sm:col-span-1 @sm:col-start-2">
-              {pill}
-            </span>
-          ) : null}
-          <MetricValue
-            value={value}
-            format={format}
-            currency={currency}
-            className={cn(
-              'col-start-1 row-start-2 font-semibold tracking-tight',
-              compact || embedded ? 'text-xl' : 'text-4xl',
-            )}
-          />
-          <DotPlot
-            className={cn(
-              'col-span-2 row-start-3 @sm:col-span-1 @sm:col-start-2 @sm:row-start-2',
-              (compact || embedded) && '[--dot-size:0.5rem] [--dot-gap:0.2rem]',
-            )}
-            color={color}
-            data={data}
-            labels={labels}
-            onActiveIndexChange={setActive}
-            rows={plotRows}
-            showTooltip={false}
-          />
-          {delta !== undefined ? (
-            <div className="col-start-2 row-start-2 flex flex-col items-end @sm:col-start-3">
-              <span className="text-muted-foreground text-xs">{deltaLabel}</span>
-              <span className="text-xl font-semibold tabular-nums tracking-tight">
-                {formatSigned(delta, deltaFormat, currency)}
-              </span>
-            </div>
-          ) : null}
+      {pill !== null ? (
+        <span className="bg-muted text-muted-foreground col-span-2 justify-self-center rounded-full px-3 py-1.5 text-xs whitespace-nowrap @sm:col-span-1 @sm:col-start-2">
+          {pill}
+        </span>
+      ) : null}
+      <MetricValue
+        value={value}
+        format={format}
+        currency={currency}
+        className={cn(
+          'col-start-1 row-start-2 font-semibold tracking-tight',
+          compact || embedded ? 'text-xl' : 'text-4xl',
+        )}
+      />
+      <DotPlot
+        className={cn(
+          'col-span-2 row-start-3 @sm:col-span-1 @sm:col-start-2 @sm:row-start-2',
+          (compact || embedded) && '[--dot-size:0.5rem] [--dot-gap:0.2rem]',
+        )}
+        color={color}
+        data={data}
+        labels={labels}
+        onActiveIndexChange={setActive}
+        rows={plotRows}
+        showTooltip={false}
+      />
+      {delta !== undefined ? (
+        <div className="col-start-2 row-start-2 flex flex-col items-end @sm:col-start-3">
+          <span className="text-muted-foreground text-xs">{deltaLabel}</span>
+          <span className="text-xl font-semibold tabular-nums tracking-tight">
+            {formatSigned(delta, deltaFormat, currency)}
+          </span>
         </div>
+      ) : null}
+    </div>
   )
 
   return (

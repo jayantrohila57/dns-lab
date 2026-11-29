@@ -20,7 +20,7 @@ export const pageMeta = {
   },
   zones: {
     title: 'DNS Zones',
-    description: 'Browse and manage authoritative zones served by the lab resolver.',
+    description: 'Browse and inspect authoritative DNS zones.',
   },
   zoneDetail: {
     title: 'Zone',

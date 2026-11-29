@@ -1,18 +1,19 @@
 import { useNavigate } from '@tanstack/react-router'
 import { Table2 } from 'lucide-react'
 import { useMemo } from 'react'
-import { toastManager } from '@/components/ui/toast'
 import { DataTableCard } from '@/components/dashboardcn/blocks/data-table-card'
 import { OverviewBlockState } from '@/components/overview-block-state'
 import { OverviewMetricCard } from '@/components/overview-metric-card'
+import { toastManager } from '@/components/ui/toast'
 import type { ZoneSummary } from '@/lib/api/schemas'
 import {
   createManagedZonesColumns,
   type ManagedZoneTableActions,
 } from '@/lib/overview/managed-zones-columns'
+import { overviewCardDescriptions } from '@/lib/overview/overview-card-descriptions'
 
 const CARD = {
-  description: 'Authoritative zones with serials, record counts, and quick actions.',
+  description: overviewCardDescriptions.managedTable,
   title: 'Managed Zones',
 } as const
 
@@ -22,7 +23,11 @@ type OverviewManagedZonesTableProps = {
   error: boolean
 }
 
-export function OverviewManagedZonesTable({ zones, loading, error }: OverviewManagedZonesTableProps) {
+export function OverviewManagedZonesTable({
+  zones,
+  loading,
+  error,
+}: OverviewManagedZonesTableProps) {
   const navigate = useNavigate()
 
   const actions = useMemo<ManagedZoneTableActions>(

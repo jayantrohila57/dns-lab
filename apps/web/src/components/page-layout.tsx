@@ -1,57 +1,82 @@
+'use client'
+
 import type { ReactNode } from 'react'
+import { HealthStatusBadge } from '@/components/health-status-badge'
+import { Separator } from '@/components/ui/separator'
+import { useInfrastructureHealth } from '@/hooks/use-infrastructure-health'
 import { cn } from '@/lib/utils'
 
 type PageLayoutProps = {
   title: string
   description: string
   children?: ReactNode
-  toolbar?: ReactNode
+  /** Extra badges after health (e.g. last updated). */
+  details?: ReactNode
+  /** Primary sub-header action (e.g. refresh), aligned to the end of the details row. */
+  actions?: ReactNode
   className?: string
-  /** Tighter page chrome for dense dashboards (e.g. Overview). */
+  /** Tighter page chrome for app pages (title, one-line description, sub-header). */
   dense?: boolean
+  /** Show infrastructure health in the sub-header on every page. */
+  showHealth?: boolean
 }
 
 export function PageLayout({
   title,
   description,
   children,
-  toolbar,
+  details,
+  actions,
   className,
-  dense = false,
+  dense = true,
+  showHealth = true,
 }: PageLayoutProps) {
+  const { health, healthLoading } = useInfrastructureHealth()
+  const hasSubHeaderMeta = showHealth || Boolean(details || actions)
+
   return (
     <div
       className={cn(
-        'mx-auto flex w-full min-w-0 flex-col',
-        dense ? 'gap-3' : 'gap-6',
-        className ?? 'max-w-5xl',
+        'mx-auto flex w-full min-w-0 max-w-none flex-col',
+        dense ? 'gap-2' : 'gap-6',
+        className,
       )}
     >
-      <header
-        className={cn(
-          'flex flex-col lg:flex-row lg:items-start lg:justify-between',
-          dense ? 'gap-2' : 'gap-4',
-        )}
-      >
-        <div className={cn('flex min-w-0 flex-col', dense ? 'gap-0.5' : 'gap-2')}>
-          <h2
-            className={cn(
-              'font-semibold tracking-tight',
-              dense ? 'text-lg' : 'text-2xl',
-            )}
-          >
-            {title}
-          </h2>
-          <p className={cn('text-muted-foreground max-w-prose', dense ? 'text-xs' : 'text-sm')}>
-            {description}
-          </p>
-        </div>
-        {toolbar ? (
-          <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:gap-3 lg:w-auto lg:justify-end">
-            {toolbar}
+      <div className={cn('flex min-w-0 flex-col', dense ? 'gap-1' : 'gap-2')}>
+        <h2 className={cn('font-semibold tracking-tight', dense ? 'text-2xl' : 'text-3xl')}>
+          {title}
+        </h2>
+        <p
+          className={cn(
+            'text-muted-foreground max-w-prose',
+            dense ? 'text-[11px] leading-tight line-clamp-1' : 'text-sm line-clamp-2',
+          )}
+          title={description}
+        >
+          {description}
+        </p>
+        {hasSubHeaderMeta ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1">
+            <div className="text-muted-foreground flex min-w-0 flex-wrap items-center gap-2 sm:gap-2.5">
+              {showHealth ? (
+                <HealthStatusBadge
+                  loading={healthLoading}
+                  statusColor={health.statusColor}
+                  statusWord={health.statusWord}
+                />
+              ) : null}
+              {showHealth && details ? (
+                <Separator className="h-3.5 shrink-0" orientation="vertical" />
+              ) : null}
+              {details}
+            </div>
+            {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
           </div>
         ) : null}
-      </header>
+        <div className={cn('px-2 sm:px-3', hasSubHeaderMeta ? 'mt-2' : 'mt-1')}>
+          <Separator />
+        </div>
+      </div>
       {children}
     </div>
   )

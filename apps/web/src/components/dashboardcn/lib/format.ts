@@ -1,4 +1,4 @@
-export type NumberFormat = "number" | "compact" | "currency" | "percent"
+export type NumberFormat = 'number' | 'compact' | 'currency' | 'percent'
 
 export interface FormatNumberOptions {
   format?: NumberFormat
@@ -34,37 +34,37 @@ function getFormatter(locale: string, options: Intl.NumberFormatOptions) {
 export function formatNumber(
   value: number,
   {
-    format = "number",
-    currency = "USD",
-    locale = "en-US",
+    format = 'number',
+    currency = 'USD',
+    locale = 'en-US',
     maximumFractionDigits,
     compact = false,
-  }: FormatNumberOptions = {}
+  }: FormatNumberOptions = {},
 ): string {
-  if (!Number.isFinite(value)) return "—"
+  if (!Number.isFinite(value)) return '—'
 
   // Compact values keep three significant digits: $158K, $1.23M, 41.2K.
   const compactOptions: Intl.NumberFormatOptions = compact
     ? maximumFractionDigits === undefined
-      ? { notation: "compact", maximumSignificantDigits: 3 }
-      : { notation: "compact", maximumFractionDigits }
+      ? { notation: 'compact', maximumSignificantDigits: 3 }
+      : { notation: 'compact', maximumFractionDigits }
     : {}
   switch (format) {
-    case "compact":
+    case 'compact':
       return getFormatter(locale, {
-        notation: "compact",
+        notation: 'compact',
         maximumFractionDigits: maximumFractionDigits ?? 1,
       }).format(value)
-    case "currency":
+    case 'currency':
       return getFormatter(locale, {
-        style: "currency",
+        style: 'currency',
         currency,
         maximumFractionDigits: maximumFractionDigits ?? 2,
         ...compactOptions,
       }).format(value)
-    case "percent":
+    case 'percent':
       return getFormatter(locale, {
-        style: "percent",
+        style: 'percent',
         maximumFractionDigits: maximumFractionDigits ?? 1,
       }).format(value)
     default:
@@ -82,11 +82,11 @@ export function formatNumber(
  * formatDelta(-0.03)  -> "-3.0%"
  * formatDelta(0)      -> "0.0%"
  */
-export function formatDelta(delta: number, locale = "en-US"): string {
-  if (!Number.isFinite(delta)) return "—"
+export function formatDelta(delta: number, locale = 'en-US'): string {
+  if (!Number.isFinite(delta)) return '—'
   return getFormatter(locale, {
-    style: "percent",
-    signDisplay: "exceptZero",
+    style: 'percent',
+    signDisplay: 'exceptZero',
     maximumFractionDigits: 1,
     minimumFractionDigits: 1,
   }).format(delta)

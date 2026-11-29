@@ -1,9 +1,8 @@
 'use client'
 
-import * as React from "react"
-
-import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import * as React from 'react'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { cn } from '@/lib/utils'
 
 export interface PeriodOption {
   value: string
@@ -11,15 +10,14 @@ export interface PeriodOption {
 }
 
 export const defaultPeriods: PeriodOption[] = [
-  { value: "week", label: "Week" },
-  { value: "month", label: "Month" },
-  { value: "year", label: "Year" },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { value: 'year', label: 'Year' },
 ]
 
-export interface PeriodTabsProps
-  extends Omit<React.ComponentProps<typeof Tabs>, "children"> {
+export interface PeriodTabsProps extends Omit<React.ComponentProps<typeof Tabs>, 'children'> {
   options?: PeriodOption[]
-  size?: "sm" | "default"
+  size?: 'sm' | 'default'
   /** Slide a single pill between tabs instead of swapping backgrounds. */
   animated?: boolean
 }
@@ -34,7 +32,7 @@ interface IndicatorRect {
 /** Small segmented control for switching a chart's time range. */
 function PeriodTabs({
   options = defaultPeriods,
-  size = "sm",
+  size = 'sm',
   animated = false,
   className,
   value,
@@ -43,9 +41,7 @@ function PeriodTabs({
   ...props
 }: PeriodTabsProps) {
   const listRef = React.useRef<HTMLDivElement>(null)
-  const [internalValue, setInternalValue] = React.useState(
-    defaultValue ?? options[0]?.value
-  )
+  const [internalValue, setInternalValue] = React.useState(defaultValue ?? options[0]?.value)
   const active = value ?? internalValue
   const [rect, setRect] = React.useState<IndicatorRect | null>(null)
 
@@ -77,7 +73,7 @@ function PeriodTabs({
   return (
     <Tabs
       data-slot="period-tabs"
-      className={cn("w-fit", className)}
+      className={cn('w-fit', className)}
       value={value}
       defaultValue={defaultValue}
       onValueChange={(next, event) => {
@@ -89,8 +85,8 @@ function PeriodTabs({
       <TabsList
         ref={listRef}
         className={cn(
-          "relative",
-          size === "sm" && "group-data-[orientation=horizontal]/tabs:h-8 p-1"
+          'relative',
+          size === 'sm' && 'group-data-[orientation=horizontal]/tabs:h-8 p-1',
         )}
       >
         {animated && rect ? (
@@ -106,9 +102,9 @@ function PeriodTabs({
             key={option.value}
             value={option.value}
             className={cn(
-              size === "sm" && "h-6 px-2.5 text-xs",
+              size === 'sm' && 'h-6 px-2.5 text-xs',
               animated &&
-                "relative z-10 data-[state=active]:bg-transparent group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent"
+                'relative z-10 data-[state=active]:bg-transparent group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent',
             )}
           >
             {option.label}

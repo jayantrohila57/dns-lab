@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-29
+
+### Added
+
+- DNS Zones page: stat cards (segmented meter, step sparklines), authoritative zones table with search, kind filter, and row actions
+- Dashboardcn `Sparkline` and `SegmentedMeter` components; `useZonesPage` hook and `lib/zones/*` domain helpers with unit tests
+- Unified page chrome: `PageLayout` sub-header (health, last updated, refresh), `useInfrastructureHealth`, and shared layout props on all routes
+
+### Changed
+
+- Overview spacing, record-type distribution row gaps, compact card descriptions, and larger page titles
+- Biome formatting and import-style fixes across Dashboardcn blocks
+
+### Fixed
+
+- Overview and zones pages use full-width dense layout consistent with the rest of the app shell
+
 ## [0.6.1] - 2026-11-29
 
 ### Added

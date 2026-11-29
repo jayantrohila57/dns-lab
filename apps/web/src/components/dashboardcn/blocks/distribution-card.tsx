@@ -1,12 +1,13 @@
 'use client'
 
-import * as React from "react"
-import { ChevronDown } from "lucide-react"
-
-import { cn } from "@/lib/utils"
-import { type NumberFormat } from "@/components/dashboardcn/lib/format"
-import { Button } from "@/components/ui/button"
+import { ChevronDown } from 'lucide-react'
+import * as React from 'react'
 import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
+import type { NumberFormat } from '@/components/dashboardcn/lib/format'
+import { DeltaBadge } from '@/components/dashboardcn/ui/delta-badge'
+import { DistributionBar } from '@/components/dashboardcn/ui/distribution-bar'
+import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
+import { Button } from '@/components/ui/button'
 import { CardHeader, CardTitle } from '@/components/ui/card'
 import {
   DropdownMenu,
@@ -14,10 +15,8 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { DeltaBadge } from "@/components/dashboardcn/ui/delta-badge"
-import { DistributionBar } from "@/components/dashboardcn/ui/distribution-bar"
-import { MetricValue } from "@/components/dashboardcn/ui/metric-value"
+} from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/utils'
 
 export interface DistributionCardItem {
   name: string
@@ -53,29 +52,24 @@ export interface DistributionCardProps extends React.ComponentProps<'div'> {
 }
 
 const defaultColors = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
 ]
 
 const compactFormatters = new Map<string, Intl.NumberFormat>()
 
 /** "$12.4M", or "+$390K" when signed. */
-function formatCompact(
-  value: number,
-  format: NumberFormat,
-  currency: string,
-  signed = false
-) {
+function formatCompact(value: number, format: NumberFormat, currency: string, signed = false) {
   const key = `${format}:${currency}:${signed}`
   let formatter = compactFormatters.get(key)
   if (!formatter) {
-    formatter = new Intl.NumberFormat("en-US", {
-      ...(format === "currency" ? { style: "currency", currency } : {}),
-      notation: "compact",
-      signDisplay: signed ? "exceptZero" : "auto",
+    formatter = new Intl.NumberFormat('en-US', {
+      ...(format === 'currency' ? { style: 'currency', currency } : {}),
+      notation: 'compact',
+      signDisplay: signed ? 'exceptZero' : 'auto',
       // Explicit minimum keeps Node and browsers in agreement ("$390K", not "$390.0K").
       minimumFractionDigits: 0,
       maximumFractionDigits: 1,
@@ -91,8 +85,8 @@ function DistributionCard({
   items,
   total,
   delta,
-  format = "currency",
-  currency = "USD",
+  format = 'currency',
+  currency = 'USD',
   valueLabel,
   options,
   value,
@@ -103,7 +97,7 @@ function DistributionCard({
   className,
   ...props
 }: DistributionCardProps) {
-  const [internal, setInternal] = React.useState(defaultValue ?? options?.[0]?.value ?? "")
+  const [internal, setInternal] = React.useState(defaultValue ?? options?.[0]?.value ?? '')
   const selected = value ?? internal
   const selectedLabel = options?.find((option) => option.value === selected)?.label
   const sum = total ?? items.reduce((acc, item) => acc + item.value, 0)
@@ -114,75 +108,75 @@ function DistributionCard({
 
   const body = (
     <>
-        <div className="flex flex-wrap items-center gap-2">
-          <MetricValue
-            className={cn(
-              'font-semibold tabular-nums tracking-tight',
-              compact ? 'text-lg' : 'text-3xl',
-            )}
-            currency={currency}
-            format={format}
-            maximumFractionDigits={0}
-            value={sum}
-          />
-          {delta !== undefined ? (
-            <DeltaBadge delta={delta} variant="soft">
-              {formatCompact(delta, format, currency, true)}
-            </DeltaBadge>
-          ) : null}
-        </div>
-        <DistributionBar
-          className={compact ? 'gap-2' : undefined}
-          segments={segments}
-          showLegend={false}
-        />
-        <ul
+      <div className="flex flex-wrap items-center gap-2">
+        <MetricValue
           className={cn(
-            'flex flex-col overflow-y-auto',
-            embedded ? 'gap-1' : 'divide-y',
-            compact || embedded ? 'max-h-[9.5rem]' : undefined,
+            'font-semibold tabular-nums tracking-tight',
+            compact ? 'text-lg' : 'text-3xl',
           )}
-        >
-          {segments.map((item) => (
-            <li
-              key={item.name}
-              data-slot="distribution-card-item"
-              className={cn('flex items-center gap-2', compact ? 'py-1.5' : 'gap-3 py-3 last:pb-0')}
-            >
-              {item.icon && !embedded ? (
-                <span
-                  className={cn(
-                    'bg-muted flex shrink-0 items-center justify-center rounded-lg',
-                    compact ? 'size-7 [&>svg]:size-3.5' : 'size-9 [&>svg]:size-5',
-                  )}
-                >
-                  {item.icon}
-                </span>
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="size-2 shrink-0 rounded-[2px]"
-                  style={{ backgroundColor: item.color }}
-                />
-              )}
-              <span className="min-w-0 flex-1 truncate text-xs font-medium sm:text-sm">
-                {item.name}
+          currency={currency}
+          format={format}
+          maximumFractionDigits={0}
+          value={sum}
+        />
+        {delta !== undefined ? (
+          <DeltaBadge delta={delta} variant="soft">
+            {formatCompact(delta, format, currency, true)}
+          </DeltaBadge>
+        ) : null}
+      </div>
+      <DistributionBar
+        className={compact ? 'gap-2' : undefined}
+        segments={segments}
+        showLegend={false}
+      />
+      <ul
+        className={cn(
+          'flex flex-col overflow-y-auto',
+          embedded ? 'gap-1' : 'divide-y',
+          compact || embedded ? 'max-h-[9.5rem]' : undefined,
+        )}
+      >
+        {segments.map((item) => (
+          <li
+            key={item.name}
+            data-slot="distribution-card-item"
+            className={cn('flex items-center gap-2', compact ? 'py-1.5' : 'gap-3 py-3 last:pb-0')}
+          >
+            {item.icon && !embedded ? (
+              <span
+                className={cn(
+                  'bg-muted flex shrink-0 items-center justify-center rounded-lg',
+                  compact ? 'size-7 [&>svg]:size-3.5' : 'size-9 [&>svg]:size-5',
+                )}
+              >
+                {item.icon}
               </span>
-              <div className="flex flex-col items-end">
-                {valueLabel ? (
-                  <span className="text-muted-foreground text-xs">{valueLabel}</span>
-                ) : null}
-                <MetricValue
-                  value={item.value}
-                  format={format}
-                  currency={currency}
-                  maximumFractionDigits={0}
-                  className="text-sm font-semibold"
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
+            ) : (
+              <span
+                aria-hidden="true"
+                className="size-2 shrink-0 rounded-[2px]"
+                style={{ backgroundColor: item.color }}
+              />
+            )}
+            <span className="min-w-0 flex-1 truncate text-xs font-medium sm:text-sm">
+              {item.name}
+            </span>
+            <div className="flex flex-col items-end">
+              {valueLabel ? (
+                <span className="text-muted-foreground text-xs">{valueLabel}</span>
+              ) : null}
+              <MetricValue
+                value={item.value}
+                format={format}
+                currency={currency}
+                maximumFractionDigits={0}
+                className="text-sm font-semibold"
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
     </>
   )
 

@@ -1,8 +1,8 @@
-import * as React from "react"
+import type * as React from 'react'
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
-export interface TickBarProps extends React.ComponentProps<"div"> {
+export interface TickBarProps extends React.ComponentProps<'div'> {
   /** Current value, from 0 to max. */
   value: number
   max?: number
@@ -13,7 +13,7 @@ export interface TickBarProps extends React.ComponentProps<"div"> {
   /** Any CSS color for the unfilled ticks. Defaults to muted. */
   trackColor?: string
   /** "tick" draws thin bars; "pill" draws wide rounded ones. */
-  shape?: "tick" | "pill"
+  shape?: 'tick' | 'pill'
   /** Reveal filled ticks in sequence when the bar mounts. */
   animate?: boolean
   /** Total reveal time in milliseconds. */
@@ -25,9 +25,9 @@ function TickBar({
   value,
   max = 100,
   segments = 40,
-  color = "var(--chart-1)",
+  color = 'var(--chart-1)',
   trackColor,
-  shape = "tick",
+  shape = 'tick',
   animate = false,
   animationDuration = 700,
   className,
@@ -45,11 +45,7 @@ function TickBar({
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={value}
-      className={cn(
-        "flex w-full",
-        shape === "tick" ? "h-6 gap-[3px]" : "h-4 gap-1.5",
-        className
-      )}
+      className={cn('flex w-full', shape === 'tick' ? 'h-6 gap-[3px]' : 'h-4 gap-1.5', className)}
       {...props}
     >
       {Array.from({ length: segments }, (_, index) => {
@@ -59,17 +55,17 @@ function TickBar({
             key={index}
             data-filled={lit}
             className={cn(
-              "bg-muted relative h-full min-w-0 flex-1 overflow-hidden transition-colors",
-              shape === "tick" ? "rounded-[1.5px]" : "rounded-full"
+              'bg-muted relative h-full min-w-0 flex-1 overflow-hidden transition-colors',
+              shape === 'tick' ? 'rounded-[1.5px]' : 'rounded-full',
             )}
             style={{ backgroundColor: trackColor }}
           >
             {lit ? (
               <span
                 className={cn(
-                  "absolute inset-0",
-                  shape === "tick" ? "rounded-[1.5px]" : "rounded-full",
-                  animate && "motion-safe:animate-in motion-safe:fade-in"
+                  'absolute inset-0',
+                  shape === 'tick' ? 'rounded-[1.5px]' : 'rounded-full',
+                  animate && 'motion-safe:animate-in motion-safe:fade-in',
                 )}
                 style={{
                   backgroundColor: color,
@@ -77,7 +73,7 @@ function TickBar({
                     ? {
                         animationDelay: `${(index / Math.max(1, filled)) * animationDuration * 0.8}ms`,
                         animationDuration: `${Math.max(120, animationDuration * 0.25)}ms`,
-                        animationFillMode: "both",
+                        animationFillMode: 'both',
                       }
                     : null),
                 }}

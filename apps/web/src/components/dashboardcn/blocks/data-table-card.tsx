@@ -2,6 +2,7 @@
 
 import type { RowData } from '@tanstack/react-table'
 import type * as React from 'react'
+import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
 import {
   DataTableContent,
   type DataTableContentProps,
@@ -13,7 +14,6 @@ import {
   type UseDataTableOptions,
   useDataTable,
 } from '@/components/dashboardcn/ui/data-table'
-import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
 import {
   CardAction,
   CardDescription,
@@ -120,37 +120,37 @@ function DataTableCard<TData extends RowData>({
 
   const tableBody = (
     <>
-        {hasToolbar ? (
-          <DataTableToolbar>
-            {searchKey ? (
-              <DataTableSearch
-                table={table}
-                column={searchKey}
-                placeholder={searchPlaceholder}
-                disabled={loading}
-              />
-            ) : null}
-            {toolbar}
-          </DataTableToolbar>
-        ) : null}
-        {selectedCount > 0 ? (
-          <DataTableSelectionBar table={table}>{selectionActions}</DataTableSelectionBar>
-        ) : null}
-        <DataTableContent
-          table={table}
-          loading={loading}
-          pending={pending}
-          skeletonRows={skeletonRows ?? Math.min(pageSize || 10, 10)}
-          stickyHeader={stickyHeader}
-          maxHeight={maxHeight}
-          reorderable={reorderable}
-          density={density}
-          emptyMessage={emptyMessage}
-          onRowClick={onRowClick}
-          rowClassName={rowClassName}
-          rowProps={rowProps}
-          renderRow={renderRow}
-        />
+      {hasToolbar ? (
+        <DataTableToolbar>
+          {searchKey ? (
+            <DataTableSearch
+              table={table}
+              column={searchKey}
+              placeholder={searchPlaceholder}
+              disabled={loading}
+            />
+          ) : null}
+          {toolbar}
+        </DataTableToolbar>
+      ) : null}
+      {selectedCount > 0 ? (
+        <DataTableSelectionBar table={table}>{selectionActions}</DataTableSelectionBar>
+      ) : null}
+      <DataTableContent
+        table={table}
+        loading={loading}
+        pending={pending}
+        skeletonRows={skeletonRows ?? Math.min(pageSize || 10, 10)}
+        stickyHeader={stickyHeader}
+        maxHeight={maxHeight}
+        reorderable={reorderable}
+        density={density}
+        emptyMessage={emptyMessage}
+        onRowClick={onRowClick}
+        rowClassName={rowClassName}
+        rowProps={rowProps}
+        renderRow={renderRow}
+      />
     </>
   )
 

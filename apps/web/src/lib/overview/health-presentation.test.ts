@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { probeTickColor, probeTickTooltip, probeTickValue } from '@/lib/overview/health-presentation'
+import {
+  probeTickColor,
+  probeTickTooltip,
+  probeTickValue,
+} from '@/lib/overview/health-presentation'
 
 describe('health presentation', () => {
   it('maps probe state to tick values', () => {

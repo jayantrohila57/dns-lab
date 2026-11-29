@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { metricCardDescriptionClassName } from '@/lib/metric-card-description'
 import { cn } from '@/lib/utils'
 
 export type OverviewMetricCardProps = {
@@ -48,7 +49,9 @@ export function OverviewMetricCard({
           </span>
           <div className="min-w-0 flex-1 space-y-0.5">
             <CardTitle className="text-base leading-tight">{title}</CardTitle>
-            <CardDescription className="text-xs leading-snug">{description}</CardDescription>
+            <CardDescription className={metricCardDescriptionClassName} title={description}>
+              {description}
+            </CardDescription>
           </div>
         </div>
         <div className="absolute top-4 right-4 z-10 flex items-center gap-1">
@@ -73,7 +76,9 @@ export function OverviewMetricCard({
           </TooltipProvider>
         </div>
       </CardHeader>
-      <CardPanel className={cn('flex min-h-0 flex-1 flex-col gap-1 px-5 pb-5 pt-0', contentClassName)}>
+      <CardPanel
+        className={cn('flex min-h-0 flex-1 flex-col gap-1 px-5 pb-5 pt-0', contentClassName)}
+      >
         {children}
       </CardPanel>
       <CardFooter

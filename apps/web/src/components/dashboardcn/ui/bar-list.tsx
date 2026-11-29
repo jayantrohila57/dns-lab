@@ -77,10 +77,7 @@ function BarList({
               className={cn('flex items-center gap-2', compact ? 'text-xs' : 'text-sm')}
             >
               <div
-                className={cn(
-                  'relative flex min-w-0 flex-1 items-center',
-                  compact ? 'h-6' : 'h-8',
-                )}
+                className={cn('relative flex min-w-0 flex-1 items-center', compact ? 'h-6' : 'h-8')}
               >
                 <div
                   aria-hidden="true"
@@ -101,7 +98,9 @@ function BarList({
                   )}
                 >
                   {item.icon ? (
-                    <span className="text-muted-foreground shrink-0 [&>svg]:size-4">{item.icon}</span>
+                    <span className="text-muted-foreground shrink-0 [&>svg]:size-4">
+                      {item.icon}
+                    </span>
                   ) : null}
                   <span className="truncate">{item.name}</span>
                 </Label>

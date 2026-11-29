@@ -1,11 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { Database, Globe, Hash, MoreHorizontal, Network } from 'lucide-react'
 import { formatNumber } from '@/components/dashboardcn/lib/format'
-import { IconColumnHeader } from '@/components/dashboardcn/ui/icon-column-header'
 import {
   createDataTableColumnHelper,
   type DataTableColumnDef,
 } from '@/components/dashboardcn/ui/data-table'
+import { IconColumnHeader } from '@/components/dashboardcn/ui/icon-column-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,9 +16,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import type { ZoneSummary } from '@/lib/api/schemas'
-import { classifyZoneKind } from '@/lib/overview/zones'
 import { ZoneKindIcon } from '@/lib/overview/zone-kind-icon'
 import { zoneRouteParam } from '@/lib/overview/zone-routing'
+import { classifyZoneKind } from '@/lib/overview/zones'
 
 /** Row actions the table needs; pages wire routing and side effects (DIP). */
 export type ManagedZoneTableActions = {
@@ -88,12 +88,18 @@ export function createManagedZonesColumns(
           <div className="flex justify-end">
             <DropdownMenu>
               <DropdownMenuTrigger>
-                <Button aria-label={`Actions for ${row.original.name}`} size="icon-sm" variant="ghost">
+                <Button
+                  aria-label={`Actions for ${row.original.name}`}
+                  size="icon-sm"
+                  variant="ghost"
+                >
                   <MoreHorizontal className="size-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => actions.viewZone(zone)}>View zone details</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => actions.viewZone(zone)}>
+                  View zone details
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => actions.viewZoneRecords(zone)}>
                   View zone records
                 </DropdownMenuItem>

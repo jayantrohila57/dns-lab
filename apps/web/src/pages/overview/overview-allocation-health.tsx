@@ -8,9 +8,10 @@ import {
   probeTickTooltip,
   probeTickValue,
 } from '@/lib/overview/health-presentation'
+import { overviewCardDescriptions } from '@/lib/overview/overview-card-descriptions'
 
 const CARD = {
-  description: 'Pass/fail state of API and CoreDNS probes — not uptime history.',
+  description: overviewCardDescriptions.health,
   title: 'Infrastructure Health',
 } as const
 
@@ -20,7 +21,11 @@ type OverviewAllocationHealthProps = {
   errored: boolean
 }
 
-export function OverviewAllocationHealth({ health, errored, loading }: OverviewAllocationHealthProps) {
+export function OverviewAllocationHealth({
+  health,
+  errored,
+  loading,
+}: OverviewAllocationHealthProps) {
   if (loading) {
     return (
       <OverviewBlockState

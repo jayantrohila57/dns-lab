@@ -1,7 +1,6 @@
-import * as React from "react"
-
-import { cn } from "@/lib/utils"
-import { formatNumber } from "@/components/dashboardcn/lib/format"
+import type * as React from 'react'
+import { formatNumber } from '@/components/dashboardcn/lib/format'
+import { cn } from '@/lib/utils'
 
 export interface DistributionSegment {
   name: string
@@ -10,7 +9,7 @@ export interface DistributionSegment {
   color?: string
 }
 
-export interface DistributionBarProps extends React.ComponentProps<"div"> {
+export interface DistributionBarProps extends React.ComponentProps<'div'> {
   segments: DistributionSegment[]
   valueFormatter?: (value: number) => string
   showLegend?: boolean
@@ -19,16 +18,16 @@ export interface DistributionBarProps extends React.ComponentProps<"div"> {
 }
 
 const defaultColors = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
 ]
 
 function DistributionBar({
   segments,
-  valueFormatter = (value) => formatNumber(value, { format: "compact" }),
+  valueFormatter = (value) => formatNumber(value, { format: 'compact' }),
   showLegend = true,
   showValues = false,
   className,
@@ -42,19 +41,12 @@ function DistributionBar({
   }))
 
   return (
-    <div
-      data-slot="distribution-bar"
-      className={cn("flex flex-col gap-3", className)}
-      {...props}
-    >
+    <div data-slot="distribution-bar" className={cn('flex flex-col gap-3', className)} {...props}>
       <div
         role="img"
         aria-label={resolved
-          .map(
-            (segment) =>
-              `${segment.name} ${formatNumber(segment.share, { format: "percent" })}`
-          )
-          .join(", ")}
+          .map((segment) => `${segment.name} ${formatNumber(segment.share, { format: 'percent' })}`)
+          .join(', ')}
         className="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full"
       >
         {resolved.map((segment) =>
@@ -67,7 +59,7 @@ function DistributionBar({
                 backgroundColor: segment.color,
               }}
             />
-          ) : null
+          ) : null,
         )}
       </div>
       {showLegend ? (
@@ -81,7 +73,7 @@ function DistributionBar({
               />
               <span className="text-muted-foreground">{segment.name}</span>
               <span className="font-medium tabular-nums">
-                {formatNumber(segment.share, { format: "percent" })}
+                {formatNumber(segment.share, { format: 'percent' })}
               </span>
               {showValues ? (
                 <span className="text-muted-foreground tabular-nums">

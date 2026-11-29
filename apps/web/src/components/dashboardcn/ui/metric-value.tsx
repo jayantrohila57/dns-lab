@@ -1,20 +1,14 @@
 'use client'
 
-import * as React from "react"
-
-import { cn } from "@/lib/utils"
-import { formatNumber, type NumberFormat } from "@/components/dashboardcn/lib/format"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import type * as React from 'react'
+import { formatNumber, type NumberFormat } from '@/components/dashboardcn/lib/format'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
 
 /** Values at or above this are abbreviated by default. */
 export const DEFAULT_COMPACT_FROM = 100_000
 
-export interface MetricValueProps extends Omit<React.ComponentProps<"span">, "children"> {
+export interface MetricValueProps extends Omit<React.ComponentProps<'span'>, 'children'> {
   /** Strings render as-is. */
   value: number | string
   format?: NumberFormat
@@ -37,9 +31,9 @@ function MetricValue({
   className,
   ...props
 }: MetricValueProps) {
-  const classes = cn("tabular-nums", className)
+  const classes = cn('tabular-nums', className)
 
-  if (typeof value !== "number") {
+  if (typeof value !== 'number') {
     return (
       <span data-slot="metric-value" className={classes} {...props}>
         {value}
@@ -49,7 +43,7 @@ function MetricValue({
   }
 
   const full = formatNumber(value, { format, currency, maximumFractionDigits })
-  const abbreviate = format !== "percent" && Math.abs(value) >= compactFrom
+  const abbreviate = format !== 'percent' && Math.abs(value) >= compactFrom
   if (!abbreviate) {
     return (
       <span data-slot="metric-value" className={classes} {...props}>

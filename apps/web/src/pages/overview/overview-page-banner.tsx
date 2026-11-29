@@ -12,11 +12,7 @@ export function OverviewPageBannerView({ banner, className }: OverviewPageBanner
   const visible = banner.kind !== 'none'
 
   const Icon =
-    banner.kind === 'critical'
-      ? AlertCircle
-      : banner.kind === 'degraded'
-        ? AlertTriangle
-        : Info
+    banner.kind === 'critical' ? AlertCircle : banner.kind === 'degraded' ? AlertTriangle : Info
 
   const tone =
     banner.kind === 'critical'
@@ -28,7 +24,11 @@ export function OverviewPageBannerView({ banner, className }: OverviewPageBanner
   return (
     <div
       aria-hidden={!visible}
-      className={cn('flex h-9 w-full shrink-0 items-center', className)}
+      className={cn(
+        'flex w-full shrink-0 items-center overflow-hidden transition-[height] duration-200',
+        visible ? 'h-9' : 'h-0',
+        className,
+      )}
       role={visible ? 'status' : undefined}
     >
       {visible ? (

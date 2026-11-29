@@ -100,11 +100,9 @@ function RingKpiTile({
         : 'down'
   const positive =
     direction === 'flat' ? null : (direction === 'up') !== Boolean(metric.invertDelta)
-  const deltaColor =
-    positive === false ? 'var(--color-red-500)' : 'var(--color-emerald-500)'
+  const deltaColor = positive === false ? 'var(--color-red-500)' : 'var(--color-emerald-500)'
   const ringColor = metric.color ?? defaultColors[index % defaultColors.length]
-  const gaugeColor =
-    metric.previous !== undefined && direction !== 'flat' ? deltaColor : ringColor
+  const gaugeColor = metric.previous !== undefined && direction !== 'flat' ? deltaColor : ringColor
   const progress = metric.progress ?? (metric.max ? (metric.value / metric.max) * 100 : 0)
   const Icon = direction === 'down' ? TrendingDown : TrendingUp
 
@@ -169,8 +167,7 @@ function RingKpiTile({
       </div>
       {split || metric.progress !== undefined ? (
         <span className="text-muted-foreground text-[11px] tabular-nums">
-          {formatNumber(progress / 100, { format: 'percent', maximumFractionDigits: 0 })} of
-          total
+          {formatNumber(progress / 100, { format: 'percent', maximumFractionDigits: 0 })} of total
         </span>
       ) : null}
       {!split && metric.previous !== undefined ? (
@@ -179,15 +176,22 @@ function RingKpiTile({
           data-positive={positive}
           className={cn(
             'text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs',
-            positive === true && '[&_[data-accent]]:text-emerald-600 dark:[&_[data-accent]]:text-emerald-400',
-            positive === false && '[&_[data-accent]]:text-red-600 dark:[&_[data-accent]]:text-red-400',
+            positive === true &&
+              '[&_[data-accent]]:text-emerald-600 dark:[&_[data-accent]]:text-emerald-400',
+            positive === false &&
+              '[&_[data-accent]]:text-red-600 dark:[&_[data-accent]]:text-red-400',
           )}
         >
           {direction !== 'flat' ? (
             <Icon data-accent="" className="size-3.5" aria-hidden="true" />
           ) : null}
           {direction === 'flat' ? 'unchanged from' : direction === 'up' ? 'up from' : 'down from'}{' '}
-          <RingKpiValue metric={metric} value={metric.previous} data-accent="" className="font-medium" />
+          <RingKpiValue
+            metric={metric}
+            value={metric.previous}
+            data-accent=""
+            className="font-medium"
+          />
         </span>
       ) : null}
     </ChartTooltipRow>

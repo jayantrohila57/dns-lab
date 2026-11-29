@@ -1,14 +1,13 @@
-import * as React from "react"
-import { Minus, TrendingDown, TrendingUp } from "lucide-react"
+import { Minus, TrendingDown, TrendingUp } from 'lucide-react'
+import type * as React from 'react'
+import { formatDelta } from '@/components/dashboardcn/lib/format'
+import { cn } from '@/lib/utils'
 
-import { cn } from "@/lib/utils"
-import { formatDelta } from "@/components/dashboardcn/lib/format"
-
-export type DeltaDirection = "up" | "down" | "flat"
+export type DeltaDirection = 'up' | 'down' | 'flat'
 
 export function getDeltaDirection(delta: number | undefined): DeltaDirection {
-  if (delta === undefined || delta === 0 || !Number.isFinite(delta)) return "flat"
-  return delta > 0 ? "up" : "down"
+  if (delta === undefined || delta === 0 || !Number.isFinite(delta)) return 'flat'
+  return delta > 0 ? 'up' : 'down'
 }
 
 const directionIcon: Record<DeltaDirection, React.ElementType> = {
@@ -17,26 +16,26 @@ const directionIcon: Record<DeltaDirection, React.ElementType> = {
   flat: Minus,
 }
 
-export interface DeltaBadgeProps extends React.ComponentProps<"span"> {
+export interface DeltaBadgeProps extends React.ComponentProps<'span'> {
   /** Fractional change, e.g. 0.124 for +12.4%. */
   delta: number
   /** Treat a decrease as good and an increase as bad (churn, latency, errors). */
   invert?: boolean
-  variant?: "outline" | "soft" | "text"
+  variant?: 'outline' | 'soft' | 'text'
   showIcon?: boolean
 }
 
 function DeltaBadge({
   delta,
   invert = false,
-  variant = "outline",
+  variant = 'outline',
   showIcon = true,
   className,
   children,
   ...props
 }: DeltaBadgeProps) {
   const direction = getDeltaDirection(delta)
-  const positive = direction === "flat" ? null : (direction === "up") !== invert
+  const positive = direction === 'flat' ? null : (direction === 'up') !== invert
   const Icon = directionIcon[direction]
 
   return (
@@ -45,16 +44,16 @@ function DeltaBadge({
       data-direction={direction}
       data-positive={positive}
       className={cn(
-        "inline-flex items-center gap-1 text-xs font-medium tabular-nums",
-        variant === "outline" && "rounded-md border px-1.5 py-0.5",
-        variant === "soft" && "rounded-md px-1.5 py-0.5",
-        variant === "soft" && positive === true && "bg-emerald-500/10",
-        variant === "soft" && positive === false && "bg-red-500/10",
-        variant === "soft" && positive === null && "bg-muted",
-        positive === true && "text-emerald-600 dark:text-emerald-400",
-        positive === false && "text-red-600 dark:text-red-400",
-        positive === null && "text-muted-foreground",
-        className
+        'inline-flex items-center gap-1 text-xs font-medium tabular-nums',
+        variant === 'outline' && 'rounded-md border px-1.5 py-0.5',
+        variant === 'soft' && 'rounded-md px-1.5 py-0.5',
+        variant === 'soft' && positive === true && 'bg-emerald-500/10',
+        variant === 'soft' && positive === false && 'bg-red-500/10',
+        variant === 'soft' && positive === null && 'bg-muted',
+        positive === true && 'text-emerald-600 dark:text-emerald-400',
+        positive === false && 'text-red-600 dark:text-red-400',
+        positive === null && 'text-muted-foreground',
+        className,
       )}
       {...props}
     >

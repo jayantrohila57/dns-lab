@@ -1,10 +1,10 @@
 'use client'
 
-import * as React from "react"
+import * as React from 'react'
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
-export interface DotPlotProps extends React.ComponentProps<"div"> {
+export interface DotPlotProps extends React.ComponentProps<'div'> {
   /** One value per column, in order. */
   data: number[]
   /** Optional label per column, shown in the tooltip and used for the accessible name. */
@@ -32,7 +32,7 @@ export interface DotPlotProps extends React.ComponentProps<"div"> {
   onActiveIndexChange?: (index: number | null) => void
 }
 
-const defaultFormatter = (value: number) => value.toLocaleString("en-US")
+const defaultFormatter = (value: number) => value.toLocaleString('en-US')
 
 /**
  * A distribution drawn as columns of stacked dots, with the peak columns at full strength.
@@ -43,7 +43,7 @@ function DotPlot({
   labels,
   max,
   rows = 6,
-  color = "var(--chart-1)",
+  color = 'var(--chart-1)',
   emphasis = 0.5,
   fadedOpacity = 0.35,
   showTooltip = true,
@@ -76,8 +76,8 @@ function DotPlot({
       onPointerLeave={() => setActive(null)}
       className={cn(
         // Dot size and gap are variables so they can be tuned from className, e.g. "[--dot-size:0.75rem]".
-        "flex w-full justify-center [--dot-gap:0.25rem] [--dot-size:0.625rem]",
-        className
+        'flex w-full justify-center [--dot-gap:0.25rem] [--dot-size:0.625rem]',
+        className,
       )}
       {...props}
     >

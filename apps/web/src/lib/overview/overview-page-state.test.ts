@@ -34,5 +34,4 @@ describe('deriveOverviewPageBanner', () => {
   it('shows none when healthy and loaded', () => {
     expect(deriveOverviewPageBanner(base).kind).toBe('none')
   })
-
 })

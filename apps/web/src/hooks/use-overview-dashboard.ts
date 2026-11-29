@@ -1,5 +1,6 @@
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'
+import { formatQueryError } from '@/lib/api/errors'
 import {
   apiHealthQueryOptions,
   dnsHealthQueryOptions,
@@ -10,6 +11,7 @@ import {
 import { queryKeys } from '@/lib/api/query-keys'
 import type { ZoneSummary, ZoneView } from '@/lib/api/schemas'
 import { computeInfrastructureHealth } from '@/lib/overview/health'
+import { deriveOverviewPageBanner } from '@/lib/overview/overview-page-state'
 import {
   type QuerySnapshot,
   recordsDataLoading,
@@ -22,8 +24,6 @@ import {
   mergeZoneRecords,
   zoneRecordBars,
 } from '@/lib/overview/records'
-import { formatQueryError } from '@/lib/api/errors'
-import { deriveOverviewPageBanner } from '@/lib/overview/overview-page-state'
 import { computeDualZoneMetrics } from '@/lib/overview/zones'
 
 export function useOverviewDashboard() {
@@ -71,9 +71,7 @@ export function useOverviewDashboard() {
       return false
     }
     const hasProbeData =
-      apiHealth.data !== undefined ||
-      dnsHealth.data !== undefined ||
-      dnsReady.data !== undefined
+      apiHealth.data !== undefined || dnsHealth.data !== undefined || dnsReady.data !== undefined
     if (hasProbeData) {
       return false
     }
@@ -172,21 +170,22 @@ export function useOverviewDashboard() {
         zonesPending,
         zonesReady,
       }),
-  [
-    hasCachedData,
-    healthErrored,
-    healthLoading,
-    health.statusWord,
-    isRefreshing,
-    recordsLoading,
-    recordsPartial,
-    recordsUnavailable,
-    zoneList.length,
-    zones.error,
-    zones.isError,
-    zonesPending,
-    zonesReady,
-  ])
+    [
+      hasCachedData,
+      healthErrored,
+      healthLoading,
+      health.statusWord,
+      isRefreshing,
+      recordsLoading,
+      recordsPartial,
+      recordsUnavailable,
+      zoneList.length,
+      zones.error,
+      zones.isError,
+      zonesPending,
+      zonesReady,
+    ],
+  )
 
   const refetchAll = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: queryKeys.overviewRoot })

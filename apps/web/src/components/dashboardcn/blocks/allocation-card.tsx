@@ -1,10 +1,12 @@
 'use client'
 
-import * as React from "react"
-import { Info } from "lucide-react"
-
-import { cn } from "@/lib/utils"
-import { type NumberFormat } from "@/components/dashboardcn/lib/format"
+import { Info } from 'lucide-react'
+import type * as React from 'react'
+import type { NumberFormat } from '@/components/dashboardcn/lib/format'
+import { DeltaBadge } from '@/components/dashboardcn/ui/delta-badge'
+import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
+import { type PeriodOption, PeriodTabs } from '@/components/dashboardcn/ui/period-tabs'
+import { TickBar } from '@/components/dashboardcn/ui/tick-bar'
 import {
   Card,
   CardAction,
@@ -12,17 +14,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { DeltaBadge } from "@/components/dashboardcn/ui/delta-badge"
-import { PeriodTabs, type PeriodOption } from "@/components/dashboardcn/ui/period-tabs"
-import { TickBar } from "@/components/dashboardcn/ui/tick-bar"
-import { MetricValue } from "@/components/dashboardcn/ui/metric-value"
+} from '@/components/ui/card'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
 
 export interface AllocationCardPerson {
   name: string
@@ -71,13 +65,13 @@ function AllocationCard({
   title,
   description,
   value,
-  format = "percent",
+  format = 'percent',
   currency,
   progress,
   delta,
   deltaLabel,
   invertDelta,
-  color = "var(--color-emerald-500)",
+  color = 'var(--color-emerald-500)',
   segments = 40,
   periods,
   period,
@@ -114,9 +108,7 @@ function AllocationCard({
             compact ? 'py-2' : undefined,
           )}
         >
-          <CardTitle
-            className={cn('flex items-center gap-1.5', compact ? 'text-xs' : 'text-sm')}
-          >
+          <CardTitle className={cn('flex items-center gap-1.5', compact ? 'text-xs' : 'text-sm')}>
             <span className="truncate">{title}</span>
             {description ? (
               <TooltipProvider>
@@ -161,17 +153,18 @@ function AllocationCard({
             format={format}
             currency={currency}
             maximumFractionDigits={0}
-            className={cn(
-              'font-semibold tracking-tight',
-              compact ? 'text-xl' : 'text-4xl',
-            )}
+            className={cn('font-semibold tracking-tight', compact ? 'text-xl' : 'text-4xl')}
           />
           {delta !== undefined ? (
-            <DeltaBadge delta={delta} invert={invertDelta} variant="text" showIcon={false} className="text-sm" />
+            <DeltaBadge
+              delta={delta}
+              invert={invertDelta}
+              variant="text"
+              showIcon={false}
+              className="text-sm"
+            />
           ) : null}
-          {deltaLabel ? (
-            <span className="text-muted-foreground text-sm">{deltaLabel}</span>
-          ) : null}
+          {deltaLabel ? <span className="text-muted-foreground text-sm">{deltaLabel}</span> : null}
         </div>
         <TickBar
           className={compact ? 'h-3' : undefined}
@@ -193,7 +186,7 @@ function AllocationCard({
         >
           {stat ? (
             <span className="text-muted-foreground min-w-0 truncate">
-              {stat.label}:{" "}
+              {stat.label}:{' '}
               <span className="text-foreground font-semibold tabular-nums">{stat.value}</span>
             </span>
           ) : (
@@ -202,10 +195,7 @@ function AllocationCard({
           {people.length || peopleLabel ? (
             <div className="flex shrink-0 items-center gap-2">
               {people.length ? (
-                <div
-                  className="flex -space-x-2"
-                  aria-label={people.map((p) => p.name).join(", ")}
-                >
+                <div className="flex -space-x-2" aria-label={people.map((p) => p.name).join(', ')}>
                   {people.map((person) => (
                     <span
                       key={person.name}

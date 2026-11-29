@@ -55,7 +55,8 @@ export function deriveOverviewPageBanner(input: OverviewPageBannerInput): Overvi
     return {
       kind: 'degraded',
       title: 'Health checks unreachable',
-      description: 'Infrastructure probes could not be queried. Other widgets may still show zone data.',
+      description:
+        'Infrastructure probes could not be queried. Other widgets may still show zone data.',
     }
   }
 
@@ -63,7 +64,8 @@ export function deriveOverviewPageBanner(input: OverviewPageBannerInput): Overvi
     return {
       kind: 'degraded',
       title: 'Record details unavailable',
-      description: 'Zone list loaded but per-zone record fetches failed. Counts use zone summaries only.',
+      description:
+        'Zone list loaded but per-zone record fetches failed. Counts use zone summaries only.',
     }
   }
 
@@ -84,7 +86,8 @@ export function deriveOverviewPageBanner(input: OverviewPageBannerInput): Overvi
     return {
       kind: 'degraded',
       title: `Infrastructure ${input.healthStatusWord.toLowerCase()}`,
-      description: 'One or more health probes are not passing. See Infrastructure Health for details.',
+      description:
+        'One or more health probes are not passing. See Infrastructure Health for details.',
     }
   }
 

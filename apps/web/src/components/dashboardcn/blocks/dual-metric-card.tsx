@@ -2,11 +2,11 @@
 
 import { ChevronDown, Info } from 'lucide-react'
 import * as React from 'react'
+import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
 import { formatNumber, type NumberFormat } from '@/components/dashboardcn/lib/format'
 import { MetricValue } from '@/components/dashboardcn/ui/metric-value'
 import { TickBar } from '@/components/dashboardcn/ui/tick-bar'
 import { Button } from '@/components/ui/button'
-import { EmbeddedBlockBody, EmbeddedBlockRoot } from '@/components/dashboardcn/lib/embedded-shell'
 import { CardHeader, CardTitle } from '@/components/ui/card'
 import {
   DropdownMenu,
@@ -99,98 +99,93 @@ function DualMetricCard({
           compact && !embedded ? 'gap-3' : !embedded ? 'gap-6' : undefined,
         )}
       >
-            {metrics.map((metric, index) => {
-              const color = metric.color ?? defaultColors[index % defaultColors.length]
-              const share = total ? metric.value / total : 0
-              const fill = metric.progress ?? share * 100
-              return (
-                <div
-                  key={metric.label}
-                  data-slot="dual-metric"
-                  className={cn(
-                    'flex min-w-0 flex-col gap-0.5',
-                    !embedded && '@min-[14rem]:first:pl-0 @min-[14rem]:last:pr-0',
-                    !embedded && (compact ? '@min-[14rem]:px-3' : '@min-[14rem]:px-5'),
-                  )}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <MetricValue
-                      value={metric.value}
-                      format={metric.format}
-                      currency={metric.currency}
-                      className={cn(
-                        'font-semibold tracking-tight',
-                        compact ? 'text-xl' : 'text-3xl',
-                      )}
+        {metrics.map((metric, index) => {
+          const color = metric.color ?? defaultColors[index % defaultColors.length]
+          const share = total ? metric.value / total : 0
+          const fill = metric.progress ?? share * 100
+          return (
+            <div
+              key={metric.label}
+              data-slot="dual-metric"
+              className={cn(
+                'flex min-w-0 flex-col gap-0.5',
+                !embedded && '@min-[14rem]:first:pl-0 @min-[14rem]:last:pr-0',
+                !embedded && (compact ? '@min-[14rem]:px-3' : '@min-[14rem]:px-5'),
+              )}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <MetricValue
+                  value={metric.value}
+                  format={metric.format}
+                  currency={metric.currency}
+                  className={cn('font-semibold tracking-tight', compact ? 'text-xl' : 'text-3xl')}
+                />
+                {metric.showShare ? (
+                  <span
+                    className="rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums"
+                    style={{
+                      color,
+                      backgroundColor: `color-mix(in oklab, ${color} 15%, transparent)`,
+                    }}
+                  >
+                    {formatNumber(share, { format: 'percent', maximumFractionDigits: 2 })}
+                  </span>
+                ) : null}
+              </div>
+              <span className="text-muted-foreground text-xs">{metric.label}</span>
+              <div className={cn('flex items-center', compact ? 'mt-1 h-3' : 'mt-2 h-4')}>
+                {metric.meter === 'bar' ? (
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(fill)}
+                    className="bg-muted h-2 w-full overflow-hidden rounded-full"
+                  >
+                    <div
+                      className="h-full rounded-full transition-[width]"
+                      style={{
+                        width: `${Math.min(100, Math.max(0, fill))}%`,
+                        backgroundColor: color,
+                      }}
                     />
-                    {metric.showShare ? (
-                      <span
-                        className="rounded-md px-1.5 py-0.5 text-xs font-medium tabular-nums"
-                        style={{
-                          color,
-                          backgroundColor: `color-mix(in oklab, ${color} 15%, transparent)`,
-                        }}
-                      >
-                        {formatNumber(share, { format: 'percent', maximumFractionDigits: 2 })}
-                      </span>
+                  </div>
+                ) : (
+                  <TickBar
+                    value={fill}
+                    segments={segments}
+                    color={color}
+                    className={compact ? 'h-3 gap-px' : 'h-4 gap-0.5'}
+                  />
+                )}
+              </div>
+              {metric.detail ? (
+                <div className={cn('flex flex-col gap-0.5', compact ? 'mt-1.5' : 'mt-4')}>
+                  <span className="text-muted-foreground flex items-center gap-1 text-xs">
+                    {metric.detail.label}
+                    {metric.detail.description ? (
+                      <Tooltip>
+                        <TooltipTrigger>
+                          <button
+                            type="button"
+                            className="hover:text-foreground inline-flex rounded-full"
+                          >
+                            <Info className="size-3.5" />
+                            <span className="sr-only">About {metric.detail.label}</span>
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-56">
+                          {metric.detail.description}
+                        </TooltipContent>
+                      </Tooltip>
                     ) : null}
-                  </div>
-                  <span className="text-muted-foreground text-xs">{metric.label}</span>
-                  <div className={cn('flex items-center', compact ? 'mt-1 h-3' : 'mt-2 h-4')}>
-                    {metric.meter === 'bar' ? (
-                      <div
-                        role="progressbar"
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={Math.round(fill)}
-                        className="bg-muted h-2 w-full overflow-hidden rounded-full"
-                      >
-                        <div
-                          className="h-full rounded-full transition-[width]"
-                          style={{
-                            width: `${Math.min(100, Math.max(0, fill))}%`,
-                            backgroundColor: color,
-                          }}
-                        />
-                      </div>
-                    ) : (
-                      <TickBar
-                        value={fill}
-                        segments={segments}
-                        color={color}
-                        className={compact ? 'h-3 gap-px' : 'h-4 gap-0.5'}
-                      />
-                    )}
-                  </div>
-                  {metric.detail ? (
-                    <div className={cn('flex flex-col gap-0.5', compact ? 'mt-1.5' : 'mt-4')}>
-                      <span className="text-muted-foreground flex items-center gap-1 text-xs">
-                        {metric.detail.label}
-                        {metric.detail.description ? (
-                          <Tooltip>
-                            <TooltipTrigger>
-                              <button
-                                type="button"
-                                className="hover:text-foreground inline-flex rounded-full"
-                              >
-                                <Info className="size-3.5" />
-                                <span className="sr-only">About {metric.detail.label}</span>
-                              </button>
-                            </TooltipTrigger>
-                            <TooltipContent className="max-w-56">
-                              {metric.detail.description}
-                            </TooltipContent>
-                          </Tooltip>
-                        ) : null}
-                      </span>
-                      <span className="text-xs font-medium tabular-nums">
-                        {metric.detail.value}
-                      </span>
-                    </div>
-                  ) : null}
+                  </span>
+                  <span className="text-xs font-medium tabular-nums">{metric.detail.value}</span>
                 </div>
-              )
-            })}
+              ) : null}
+            </div>
+          )
+        })}
       </div>
     </TooltipProvider>
   )
