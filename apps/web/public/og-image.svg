@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">DNS Manager</title>
+  <desc id="desc">DNS Manager  Infrastructure and networking</desc>
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <rect x="56" y="56" width="1088" height="518" rx="24" fill="#ffffff" stroke="#e5e5e5"/>
+  <g transform="translate(120 215)">
+    <rect width="112" height="112" rx="16" fill="#262626"/>
+    <g stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" fill="none">
+      <circle cx="36" cy="56" r="8" fill="#fafafa" stroke="none"/>
+      <circle cx="76" cy="32" r="8" fill="#fafafa" stroke="none"/>
+      <circle cx="76" cy="80" r="8" fill="#fafafa" stroke="none"/>
+      <path d="M44 52 L68 36 M44 60 L68 76"/>
+    </g>
+  </g>
+  <text x="264" y="268" fill="#171717" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="600">DNS Manager</text>
+  <text x="264" y="322" fill="#737373" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32">Infrastructure &amp; Networking</text>
+</svg>

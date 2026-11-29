@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="DNS Manager">
+  <rect width="180" height="180" rx="40" fill="#262626"/>
+  <g stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" fill="none">
+    <circle cx="56" cy="90" r="10" fill="#fafafa" stroke="none"/>
+    <circle cx="112" cy="56" r="10" fill="#fafafa" stroke="none"/>
+    <circle cx="112" cy="124" r="10" fill="#fafafa" stroke="none"/>
+    <path d="M66 84 L102 62 M66 96 L102 118"/>
+  </g>
+</svg>

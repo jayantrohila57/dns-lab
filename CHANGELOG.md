@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-29
+
+### Added
+
+- DNS Manager web UI (`apps/web/`) on Vite, React, TypeScript, Tailwind v4, Biome, and Vitest
+- Coss UI (Base UI) component set, theme toggle (`next-themes`), and inset sidebar shell with `AppLogo`
+- TanStack Router file routes, Query client wiring, Table/Zod/RHF tooling; type-safe nav and page meta
+- Routes and placeholders for overview, zones (including `$zone` and records), records, lookup, diagnostics, settings, and 404
+- Open Graph/meta tags, branded favicon assets (ICO/PNG/SVG), and `VITE_APP_ORIGIN` HTML injection in Vite build
+
+### Changed
+
+- Root README documents `apps/web/` in the repository layout
+
 ## [0.4.0] - 2026-11-29
 
 ### Added
