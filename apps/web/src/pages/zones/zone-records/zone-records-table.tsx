@@ -4,7 +4,6 @@ import {
   DataTableContent,
   DataTablePagination,
   DataTableToolbar,
-  DataTableViewOptions,
   useDataTable,
 } from '@/components/dashboardcn/ui/data-table'
 import { Button } from '@/components/ui/button'
@@ -32,6 +31,15 @@ import {
 import { zoneRecordsCardDescriptions } from '@/lib/records/records-card-descriptions'
 import { cn } from '@/lib/utils'
 import { ZonesStatCard } from '@/pages/zones/zones-stat-card'
+
+const zoneRecordsTableClassName = cn(
+  '[&_table]:table-fixed [&_table]:w-full',
+  '[&_th:first-child]:min-w-[10rem] [&_td:first-child]:min-w-[10rem]',
+  '[&_th:nth-child(2)]:min-w-[5.5rem] [&_td:nth-child(2)]:min-w-[5.5rem]',
+  '[&_th:nth-child(4)]:min-w-[8rem] [&_td:nth-child(4)]:min-w-[8rem]',
+  '[&_th:nth-child(5)]:min-w-[4.5rem] [&_td:nth-child(5)]:min-w-[4.5rem]',
+  '[&_th:nth-child(6)]:min-w-[5.5rem] [&_td:nth-child(6)]:min-w-[5.5rem]',
+)
 
 type ZoneRecordsTableProps = {
   records: ZoneRecord[]
@@ -113,6 +121,18 @@ export function ZoneRecordsTable({
     )
   }
 
+  if (loading && records.length === 0) {
+    return (
+      <ZonesStatCard description={zoneRecordsCardDescriptions.table} icon={Table2} title="Records">
+        <div className="space-y-2 py-1">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div className="bg-muted/60 h-7 w-full animate-pulse rounded-md" key={i} />
+          ))}
+        </div>
+      </ZonesStatCard>
+    )
+  }
+
   return (
     <ZonesStatCard
       className="w-full"
@@ -121,55 +141,53 @@ export function ZoneRecordsTable({
       icon={Table2}
       title="Records"
     >
-      <DataTableToolbar className="m-0 grid w-full gap-2 p-0 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <InputGroup className="h-8 min-w-[10rem] flex-1 sm:max-w-xs sm:flex-none">
-            <InputGroupAddon align="inline-start">
-              <InputGroupText>
-                <Search aria-hidden className="size-3.5" />
-              </InputGroupText>
-            </InputGroupAddon>
-            <InputGroupInput
-              aria-label="Search records by name or value"
-              disabled={loading}
-              onChange={(event) => setFilters((prev) => ({ ...prev, search: event.target.value }))}
-              placeholder="Search name or value…"
-              value={filters.search}
-            />
-          </InputGroup>
-          <Select
+      <DataTableToolbar className="m-0 flex w-full flex-wrap items-center gap-2 p-0 sm:flex-nowrap">
+        <InputGroup
+          className="h-8 min-w-[10rem] flex-1 sm:max-w-xs sm:flex-none"
+          data-disabled={loading || undefined}
+        >
+          <InputGroupAddon align="inline-start">
+            <InputGroupText>
+              <Search aria-hidden className="size-3.5" />
+            </InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput
+            aria-label="Search records by name or value"
             disabled={loading}
-            onValueChange={(next) => {
-              const value = next == null ? 'all' : String(next)
-              setFilters((prev) => ({ ...prev, type: value }))
-            }}
-            value={filters.type}
-          >
-            <SelectButton className="h-8 w-[7.5rem] sm:w-28" size="sm">
-              <SelectValue placeholder="Type" />
-            </SelectButton>
-            <SelectPopup>
-              <SelectItem value="all">All types</SelectItem>
-              {types.map((type) => (
-                <SelectItem key={type} value={type}>
-                  {type}
-                </SelectItem>
-              ))}
-            </SelectPopup>
-          </Select>
-          <AccessFilterControl
-            disabled={loading}
-            onChange={(access) => setFilters((prev) => ({ ...prev, access }))}
-            value={filters.access}
+            onChange={(event) => setFilters((prev) => ({ ...prev, search: event.target.value }))}
+            placeholder="Search name or value…"
+            value={filters.search}
           />
-        </div>
-        <div className="flex items-center justify-end">
-          <DataTableViewOptions className="h-8 shrink-0" disabled={loading} table={table} />
-        </div>
+        </InputGroup>
+        <Select
+          disabled={loading}
+          onValueChange={(next) => {
+            const value = next == null ? 'all' : String(next)
+            setFilters((prev) => ({ ...prev, type: value }))
+          }}
+          value={filters.type}
+        >
+          <SelectButton className="h-8 w-[7.5rem] sm:w-28" size="sm">
+            <SelectValue placeholder="Type" />
+          </SelectButton>
+          <SelectPopup>
+            <SelectItem value="all">All types</SelectItem>
+            {types.map((type) => (
+              <SelectItem key={type} value={type}>
+                {type}
+              </SelectItem>
+            ))}
+          </SelectPopup>
+        </Select>
+        <AccessFilterControl
+          disabled={loading}
+          onChange={(access) => setFilters((prev) => ({ ...prev, access }))}
+          value={filters.access}
+        />
       </DataTableToolbar>
       <DataTableContent
         className={cn(
-          '[&_table]:table-fixed [&_table]:w-full',
+          zoneRecordsTableClassName,
           isRefreshing && records.length > 0 && 'opacity-80 transition-opacity',
         )}
         density="compact"

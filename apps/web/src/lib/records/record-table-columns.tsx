@@ -44,7 +44,8 @@ export function createZoneRecordColumns(
 ): DataTableColumnDef<ZoneRecord>[] {
   return [
     columnHelper.accessor('name', {
-      size: 200,
+      minSize: 200,
+      size: 260,
       header: () => <IconColumnHeader icon={Globe} label="Name" />,
       cell: ({ getValue }) => (
         <ZoneDetailCellText mono title={getValue()}>
@@ -72,6 +73,7 @@ export function createZoneRecordColumns(
       ),
     }),
     columnHelper.accessor('value', {
+      minSize: 160,
       size: 220,
       header: () => <IconColumnHeader icon={Text} label="Value" />,
       cell: ({ getValue }) => (
@@ -100,6 +102,8 @@ export function createZoneRecordColumns(
     columnHelper.display({
       id: 'actions',
       size: 88,
+      enableSorting: false,
+      enableHiding: false,
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => {
         const record = row.original

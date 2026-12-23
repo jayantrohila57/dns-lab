@@ -1,5 +1,6 @@
 export * from '@/lib/records/form-schema'
 export * from '@/lib/records/names'
 export * from '@/lib/records/rdata'
+export * from '@/lib/records/records-list'
 export * from '@/lib/records/revision'
 export * from '@/lib/records/types'

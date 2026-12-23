@@ -6,7 +6,6 @@ import {
   type DataTableInstance,
   DataTablePagination,
   DataTableToolbar,
-  DataTableViewOptions,
   useDataTable,
 } from '@/components/dashboardcn/ui/data-table'
 import { Button } from '@/components/ui/button'
@@ -190,14 +189,9 @@ export function ZonesAuthoritativeTable({
       icon={Table2}
       title={CARD.title}
     >
-      <DataTableToolbar className="m-0 grid w-full gap-2 p-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap">
-          <ZonesNameSearch disabled={loading} table={table} />
-          <ZoneKindFilterControl disabled={loading} onChange={setKindFilter} value={kindFilter} />
-        </div>
-        <div className="flex items-center justify-end">
-          <DataTableViewOptions className="h-8 shrink-0" disabled={loading} table={table} />
-        </div>
+      <DataTableToolbar className="m-0 flex w-full flex-wrap items-center gap-2 p-0 sm:flex-nowrap">
+        <ZonesNameSearch disabled={loading} table={table} />
+        <ZoneKindFilterControl disabled={loading} onChange={setKindFilter} value={kindFilter} />
       </DataTableToolbar>
       <DataTableContent
         className={cn(
