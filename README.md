@@ -83,3 +83,11 @@ See [LICENSE](LICENSE).
 ## Upstream
 
 - GitHub: [jayantrohila57/dns-lab](https://github.com/jayantrohila57/dns-lab)
+
+## Project completion
+
+**MVP: 100% (4/4)** · **Overall: 71% (5/7)** — milestone-based estimate, 2026-12-28.
+
+The documented lab MVP covers the CoreDNS stack, authoritative zone files, management scripts, and health/DNS checks. Overall scope also includes the Go zone API and React manager as a combined management checkpoint; cross-host deployment verification and production security/operations validation are not confirmed in this review. This is an implementation estimate, not a fresh network test.
+
+Milestones are equally weighted; this is an evidence-based scope snapshot, not a time estimate or certification of untested functionality.
